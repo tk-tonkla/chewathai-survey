@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบสอบถามประสบการณ์ลูกค้าชีวาทัย</title>
+<meta name="claude:search" content="แบบสอบถามออนไลน์สำหรับงานวิจัยเรื่องความสัมพันธ์ระหว่างประสบการณ์ลูกค้าและการรับรู้คุณค่าแบรนด์ชีวาทัยของผู้บริโภคเจเนอเรชันวายในเขตกรุงเทพมหานคร ตอบทีละหน้าบนมือถือ มีข้อมูลทั่วไป 11 ข้อ และข้อความวัด 45 ข้อแบบมาตราส่วน 5 ระดับ แถบความคืบหน้าด้านบน ปุ่มย้อนกลับและถัดไปด้านล่าง เป็นหน้าแบบฟอร์มสำรวจ (survey form) แบบ wizard">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: one column, max 640px, sticky progress on top and sticky nav at bottom; one dimension per screen; large touch targets. */
+:root{--bg:#F3F6F5;--card:#FFFFFF;--ink:#17302D;--muted:#5E6F6C;--line:#D5DFDC;--accent:#0E6B66;--accent-ink:#FFFFFF;--accent-soft:#E1F0EE;--warn:#9A4A12;--warn-soft:#FBF0E4;--danger:#B3261E;--danger-soft:#FCEBE9;--ok:#1E7A4B;--ok-soft:#E4F4EA;--shadow:0 1px 2px rgba(23,48,45,.06),0 8px 24px -12px rgba(23,48,45,.18);--font:"Sarabun","Segoe UI",Tahoma,Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A19;--card:#172423;--ink:#E7EFED;--muted:#9FB1AE;--line:#2C3D3B;--accent:#5FC2BB;--accent-ink:#0B1B1A;--accent-soft:#1A3331;--warn:#F0B27A;--warn-soft:#3A2A1A;--danger:#F28B82;--danger-soft:#3B1F1D;--ok:#7AD3A0;--ok-soft:#1B3528;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1A19;--card:#172423;--ink:#E7EFED;--muted:#9FB1AE;--line:#2C3D3B;--accent:#5FC2BB;--accent-ink:#0B1B1A;--accent-soft:#1A3331;--warn:#F0B27A;--warn-soft:#3A2A1A;--danger:#F28B82;--danger-soft:#3B1F1D;--ok:#7AD3A0;--ok-soft:#1B3528;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance}p{margin:0}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top .in{max-width:640px;margin:0 auto;padding:10px 16px 8px;display:flex;flex-direction:column;gap:6px}
+.top .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--muted)}
+.top .row b{color:var(--ink);font-weight:600}
+.bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .3s ease}
+.notice{max-width:640px;margin:12px auto 0;padding:0 16px}
+.notice div{background:var(--warn-soft);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);border-radius:10px;padding:10px 12px;font-size:14px}
+</style>
+<header class="top">
+  <div class="in">
+    <div class="row"><b id="stepTitle">แบบสอบถามเพื่อการวิจัย</b><span id="stepCount"></span></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i></i></div>
+  </div>
+</header>
+<div class="notice" id="notice" hidden><div id="noticeText"></div></div>
+
+<style>
+main{max-width:640px;margin:0 auto;padding:16px 16px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px 18px;display:flex;flex-direction:column;gap:16px}
+.card+.card{margin-top:14px}
+.eyebrow{font-size:13px;letter-spacing:.02em;color:var(--accent);font-weight:600;text-transform:none}
+.title{font-size:22px;font-weight:700}.sub{font-size:18px;font-weight:600}
+.lead{color:var(--ink)}.muted{color:var(--muted);font-size:15px}
+ul.parts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+ul.parts li{display:flex;gap:10px;align-items:flex-start}ul.parts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:11px;flex:none}
+.q{display:flex;flex-direction:column;gap:10px;padding:14px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0;padding-top:0}
+.q .qt{display:flex;gap:10px;font-weight:600}.q .qt .n{flex:none;min-width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:14px;font-weight:700}
+.q .hint{font-size:14px;color:var(--muted);margin-left:38px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-left:38px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);text-align:left;color:var(--ink);width:100%;line-height:1.4}
+.opt .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}.opt .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:transparent}
+.opt[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}.opt[aria-checked="true"] .dot{border-color:var(--accent)}.opt[aria-checked="true"] .dot::after{background:var(--accent)}
+.q.missing .opts .opt,.q.missing .likert button{border-color:var(--danger)}.q .err{display:none;color:var(--danger);font-size:14px;margin-left:38px}.q.missing .err{display:block}
+.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.25}
+.legend b{display:block;font-size:16px;color:var(--ink)}
+.likert{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-left:38px}
+.likert button{height:52px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.likert button[aria-checked="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.picked{margin-left:38px;font-size:14px;color:var(--accent);min-height:20px;font-weight:600}
+@media (max-width:400px){.opts,.likert,.picked,.q .hint,.q .err{margin-left:0}.likert button{height:48px;font-size:18px}}
+.field{display:flex;flex-direction:column;gap:6px}.field input{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.summary{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px 12px;font-size:15px;align-items:start}.summary dt{color:var(--muted)}.summary dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600}
+.status.ok{background:var(--ok-soft);color:var(--ok)}.status.warn{background:var(--warn-soft);color:var(--warn)}.status.bad{background:var(--danger-soft);color:var(--danger)}
+.done{text-align:center;gap:12px}.done .mark{width:72px;height:72px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;margin:4px auto 0;font-size:34px}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;display:inline-block;vertical-align:middle}@keyframes sp{to{transform:rotate(360deg)}}
+.admin pre{white-space:pre-wrap;font-size:12px;background:var(--bg);padding:10px;border-radius:8px;max-height:200px;overflow:auto}
+</style>
+<main id="app" aria-live="polite"></main>
+
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nav .in{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.btn{flex:1;height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:17px}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.btn.primary:disabled{opacity:.6;cursor:default}
+.btn.ghost{flex:0 0 auto;padding:0 18px}
+</style>
+<footer class="nav" id="nav">
+  <div class="in">
+    <button class="btn ghost" id="btnBack" type="button">ย้อนกลับ</button>
+    <button class="btn primary" id="btnNext" type="button">ถัดไป</button>
+  </div>
+</footer>
+
+<script>
+const DATA = {"title": ["แบบสอบถามเพื่อการวิจัย", "เรื่อง ความสัมพันธ์ระหว่างประสบการณ์ลูกค้า และการรับรู้คุณค่าแบรนด์ ชีวาทัย", "ของผู้บริโภคเจเนอเรชันวาย ในเขตกรุงเทพมหานคร"], "intro": ["แบบสอบถามชุดนี้เป็นส่วนหนึ่งของวิชา SBC 712 (Independent Study) การค้นคว้าอิสระของนักศึกษาปริญญาโท หลักสูตรนิเทศศาสตรมหาบัณฑิต สาขาวิชาการบริหารแบรนด์และการสื่อสารเชิงกลยุทธ์ มหาวิทยาลัยกรุงเทพ โดยมีวัตถุประสงค์เพื่อศึกษาความสัมพันธ์ระหว่างประสบการณ์ลูกค้าและการรับรู้คุณค่าแบรนด์ชีวาทัยของผู้บริโภคเจเนอเรชันวายในเขตกรุงเทพมหานคร", "ผู้วิจัยขอความร่วมมือจากท่านในการให้ข้อมูลตามความเป็นจริงมากที่สุด การตอบเป็นไปโดยสมัครใจ ท่านสามารถยุติการตอบได้ทุกเมื่อ แบบสอบถามไม่ถามชื่อ นามสกุล หมายเลขโทรศัพท์ หรือข้อมูลที่ใช้ระบุตัวบุคคล ข้อมูลทั้งหมดจะเก็บรักษาเป็นความลับ นำเสนอในภาพรวมเพื่อการศึกษาเท่านั้น และการตอบหรือไม่ตอบไม่มีผลต่อการรับบริการใด ๆ จากบริษัท การศึกษานี้ดำเนินการในฐานะงานวิชาการ ไม่ใช่การสำรวจของบริษัท"], "partsHead": "แบบสอบถามชุดนี้ แบ่งออกเป็น 3 ตอน ดังนี้", "parts": ["ตอนที่ 1 ข้อมูลทั่วไปของผู้ตอบแบบสอบถาม (11 ข้อ)", "ตอนที่ 2 คำถามเกี่ยวกับประสบการณ์ลูกค้า (20 ข้อ)", "ตอนที่ 3 คำถามเกี่ยวกับการรับรู้คุณค่าแบรนด์ชีวาทัย (25 ข้อ)"], "consentQ": "การยินยอมเข้าร่วมการวิจัย ข้าพเจ้าได้อ่านคำชี้แจงข้างต้นแล้ว", "consentOpts": ["ยินยอมตอบแบบสอบถาม", "ไม่ยินยอม (ขอขอบคุณ และสิ้นสุดแบบสอบถามเพียงเท่านี้)"], "part1": {"head": "ตอนที่ 1 ข้อมูลทั่วไปของผู้ตอบแบบสอบถาม", "instr": "คำชี้แจง โปรดทำเครื่องหมาย ในช่องที่ตรงกับความจริงของท่านเพียงข้อละ 1 ช่อง", "questions": [{"key": "q01_gender", "text": "เพศ", "num": 1, "options": ["ชาย", "หญิง", "เพศหลากหลาย"]}, {"key": "q02_age", "text": "อายุ", "num": 2, "options": ["30 – 33 ปี", "34 – 37 ปี", "38 – 41 ปี", "42 – 45 ปี"]}, {"key": "q03_education", "text": "ระดับการศึกษาสูงสุด", "num": 3, "options": ["ต่ำกว่าปริญญาตรี", "ปริญญาตรี", "สูงกว่าปริญญาตรี"]}, {"key": "q04_occupation", "text": "อาชีพ", "num": 4, "options": ["พนักงานบริษัทเอกชน", "ข้าราชการ", "พนักงานรัฐวิสาหกิจ", "เจ้าของธุรกิจ / ค้าขาย", "ผู้ประกอบอาชีพอิสระ"]}, {"key": "q05_income", "text": "รายได้เฉลี่ยต่อเดือน", "num": 5, "options": ["ไม่เกิน 30,000 บาท", "30,001 – 50,000 บาท", "50,001 – 80,000 บาท", "80,001 – 120,000 บาท", "มากกว่า 120,000 บาท"]}, {"key": "q06_visited", "text": "ท่านเคยเข้าเยี่ยมชมโครงการหรือบ้านตัวอย่างของชีวาทัยด้วยตนเองหรือไม่", "num": 6, "options": ["เคย", "ไม่เคย (ขอขอบคุณ และสิ้นสุดแบบสอบถามเพียงเท่านี้)"]}, {"key": "q07_project", "text": "โครงการชีวาทัยที่ท่านเคยเข้าเยี่ยมชมด้วยตนเองครั้งล่าสุด (เลือกเพียง 1 โครงการ และโปรดใช้โครงการนี้เป็นฐานในการตอบตอนที่ 2 และตอนที่ 3)", "num": 7, "options": ["ชีวาทัย ฮอลล์มาร์ค เอกมัย-รามอินทรา", "ชีวาทัย ปิ่นเกล้า", "ชีวาทัย ฮอลล์มาร์ค ลาดพร้าว-โชคชัย 4 เฟส 2", "ชีวา โฮม รังสิต-ปทุม", "ชีวา โฮม กรุงเทพ-ปทุม", "ชีวา โฮม สุขสวัสดิ์-ประชาอุทิศ", "ชีวาวัลย์ ปิ่นเกล้า-สาทร"]}, {"key": "q08_project_type", "text": "ประเภทของโครงการที่ท่านเลือกในข้อ 7", "num": 8, "options": ["คอนโดมิเนียม", "บ้านแนวราบ (บ้านเดี่ยว บ้านแฝด ทาวน์โฮม)"]}, {"key": "q09_stage", "text": "ขั้นตอนสูงสุดที่ท่านเคยดำเนินการกับโครงการในข้อ 7 (เลือกได้เพียงข้อเดียวเท่านั้น)", "num": 9, "options": ["เคยเข้าชมหรือพิจารณา แต่ยังไม่เคยจอง", "เคยจอง", "เคยทำสัญญา", "รับโอนแล้ว แต่ยังไม่เข้าอยู่อาศัย", "รับโอนและเข้าอยู่อาศัยแล้ว"]}, {"key": "q10_hometown", "text": "ภูมิลำเนาเดิมของท่าน", "num": 10, "options": ["กรุงเทพมหานคร", "ปริมณฑล", "ต่างจังหวัด"]}, {"key": "q11_channel", "text": "ช่องทางหลักที่ทำให้ท่านรู้จักโครงการในข้อ 7 (เลือกได้เพียงข้อเดียวเท่านั้น)", "num": 11, "options": ["เว็บไซต์หรือสื่อสังคมออนไลน์ของบริษัท", "ป้ายโฆษณาหรือสื่อนอกบ้าน", "คนรู้จักแนะนำ", "งานแสดงหรือบูธของโครงการ"]}]}, "part2": {"head": "ตอนที่ 2 คำถามเกี่ยวกับประสบการณ์ลูกค้า", "instr": "คำชี้แจง โปรดทำเครื่องหมาย เพียง 1 ช่องต่อข้อ ตามระดับคะแนนดังนี้", "scale": "5 = เห็นด้วยอย่างยิ่ง 4 = เห็นด้วย 3 = ไม่แน่ใจ 2 = ไม่เห็นด้วย 1 = ไม่เห็นด้วยอย่างยิ่ง", "prefix": "cx", "dims": [{"dim": "ประสบการณ์จากผลิตภัณฑ์ (Product Experience)", "items": [{"n": 1, "text": "แบบบ้านหรือห้องชุดที่ท่านเห็นในบ้านตัวอย่างตรงกับความคาดหวังในการอยู่อาศัยของท่าน"}, {"n": 2, "text": "การจัดพื้นที่ใช้สอยของบ้านหรือห้องชุดตัวอย่างเหมาะกับการอยู่อาศัยจริง"}, {"n": 3, "text": "วัสดุหรืออุปกรณ์ตัวอย่างที่ท่านได้เห็นหรือสัมผัสระหว่างเข้าชม สอดคล้องกับราคาและภาพลักษณ์ของโครงการ"}, {"n": 4, "text": "รูปแบบการออกแบบและการตกแต่งของบ้านตัวอย่างมีความทันสมัยที่มีเอกลักษณ์โดดเด่น"}, {"n": 5, "text": "พื้นที่ส่วนกลางของโครงการ ตามที่ท่านได้เห็นหรือได้รับการนำเสนอ มีการออกแบบที่เอื้อต่อการใช้งานในชีวิตประจำวัน"}]}, {"dim": "ประสบการณ์จากขั้นตอนการให้บริการ (Service Process Experience)", "items": [{"n": 6, "text": "การติดต่อนัดหมายเพื่อเข้าเยี่ยมชมโครงการง่ายและรวดเร็ว"}, {"n": 7, "text": "โครงการจัดเตรียมข้อมูลไว้อย่างครบถ้วน ชัดเจน"}, {"n": 8, "text": "ขั้นตอนการแจ้งราคาและเงื่อนไขการจองมีความชัดเจน"}, {"n": 9, "text": "การเข้าเยี่ยมชมโครงการไม่ยุ่งยากหรือซับซ้อน"}, {"n": 10, "text": "การติดต่อเพื่อขอข้อมูลด้านการจองหรือทำสัญญา สะดวก ไม่ยุ่งยาก"}]}, {"dim": "ประสบการณ์จากสภาพแวดล้อมในการซื้อที่อยู่อาศัย (Purchase Environment Experience)", "items": [{"n": 11, "text": "สำนักงานขายและบ้านตัวอย่างมีความสะอาดและเป็นระเบียบ"}, {"n": 12, "text": "พื้นที่ต้อนรับลูกค้าของโครงการมีความสะดวกสบาย"}, {"n": 13, "text": "บรรยากาศภายในสำนักงานขายเหมาะแก่การรับฟังข้อมูลโดยไม่มีสิ่งรบกวน"}, {"n": 14, "text": "โครงการจัดทำป้ายหรือเลือกใช้สื่อเพื่อนำเสนอข้อมูลให้เข้าใจได้ง่ายขึ้น"}, {"n": 15, "text": "การเดินทางเพื่อเข้าเยี่ยมชมโครงการมีความสะดวก"}]}, {"dim": "ประสบการณ์จากการให้บริการจากพนักงาน (Employee Service Experience)", "items": [{"n": 16, "text": "พนักงานขายมีความรู้เกี่ยวกับโครงการเป็นอย่างดี"}, {"n": 17, "text": "พนักงานอธิบายรายละเอียดโครงการให้ท่านเข้าใจได้ง่าย"}, {"n": 18, "text": "พนักงานให้คำแนะนำที่ตรงกับความต้องการของท่าน"}, {"n": 19, "text": "พนักงานให้บริการด้วยความเต็มใจและสุภาพ"}, {"n": 20, "text": "พนักงานไม่เร่งรัดหรือกดดันให้ท่านตัดสินใจ"}]}]}, "part3": {"head": "ตอนที่ 3 คำถามเกี่ยวกับการรับรู้คุณค่าแบรนด์ชีวาทัย", "instr": "คำชี้แจง โปรดทำเครื่องหมาย เพียง 1 ช่องต่อข้อ ตามระดับคะแนนดังนี้", "scale": "5 = เห็นด้วยอย่างยิ่ง 4 = เห็นด้วย 3 = ไม่แน่ใจ 2 = ไม่เห็นด้วย 1 = ไม่เห็นด้วยอย่างยิ่ง", "prefix": "pv", "dims": [{"dim": "คุณค่าทางด้านการใช้งาน (Functional Value)", "items": [{"n": 1, "text": "ท่านรู้สึกได้ว่าบ้านหรือห้องชุดของชีวาทัยมีคุณภาพ งานก่อสร้างที่แข็งแรงและได้มาตรฐาน"}, {"n": 2, "text": "พื้นที่ใช้สอยของบ้านหรือห้องชุดของชีวาทัยเหมาะกับการใช้ชีวิตประจำวันของท่าน"}, {"n": 3, "text": "ทำเลที่ตั้งของโครงการชีวาทัยสะดวกต่อการใช้ชีวิตประจำวันของท่าน"}, {"n": 4, "text": "ราคาของโครงการชีวาทัยคุ้มค่าเมื่อเทียบกับสิ่งที่ได้รับ"}, {"n": 5, "text": "ที่อยู่อาศัยของชีวาทัยมีโครงสร้างที่มั่นคง แข็งแรง"}]}, {"dim": "คุณค่าทางอารมณ์ (Emotional Value)", "items": [{"n": 6, "text": "ท่านรู้สึกสบายใจเมื่อนึกถึงการอยู่อาศัยในโครงการของชีวาทัย"}, {"n": 7, "text": "ท่านรู้สึกไว้วางใจในแบรนด์ชีวาทัย"}, {"n": 8, "text": "ท่านรู้สึกมีความสุขเมื่อจินตนาการถึงการใช้ชีวิตในโครงการของชีวาทัย"}, {"n": 9, "text": "ท่านจะรู้สึกภาคภูมิใจหากได้เป็นเจ้าของที่อยู่อาศัยของชีวาทัย"}, {"n": 10, "text": "แบรนด์ชีวาทัยสร้างความเชื่อใจและอบอุ่น"}]}, {"dim": "คุณค่าทางสังคม (Social Value)", "items": [{"n": 11, "text": "การเลือกที่อยู่อาศัยของชีวาทัยเป็นการสะท้อนตัวตนของท่านต่อผู้อื่นได้อย่างชัดเจน"}, {"n": 12, "text": "การมีที่อยู่อาศัยของชีวาทัยจะช่วยเสริมภาพลักษณ์ที่ดีของท่านในสายตาผู้อื่น"}, {"n": 13, "text": "การเลือกที่อยู่อาศัยของชีวาทัยทำให้คนใกล้ชิดยอมรับถึงรสนิยมของท่านมากขึ้น"}, {"n": 14, "text": "ท่านรู้สึกว่ากลุ่มสังคมรอบข้างให้ความยอมรับกับภาพลักษณ์ของชีวาทัย"}, {"n": 15, "text": "ท่านอยากเป็นส่วนหนึ่งในกลุ่มสังคมของผู้ที่อาศัยในโครงการชีวาทัย"}]}, {"dim": "คุณค่าทางองค์ความรู้ (Epistemic Value)", "items": [{"n": 16, "text": "นวัตกรรมที่โครงการชีวาทัยนำมาใช้ออกแบบที่อยู่อาศัยสร้างความแปลกใหม่ให้แก่ท่าน"}, {"n": 17, "text": "โครงการชีวาทัยนำเสนอรูปแบบการอยู่อาศัยที่แตกต่างจากที่ท่านคุ้นเคย"}, {"n": 18, "text": "การเข้าชมโครงการชีวาทัยทำให้ท่านได้ความรู้ใหม่เกี่ยวกับการเลือกที่อยู่อาศัย"}, {"n": 19, "text": "การออกแบบของโครงการชีวาทัยช่วยให้ท่านมองเห็นรูปแบบการใช้พื้นที่อยู่อาศัยที่แปลกใหม่และไม่เคยนึกถึงมาก่อน"}, {"n": 20, "text": "นวัตกรรมและแนวคิดของโครงการชีวาทัยสร้างความน่าสนใจและกระตุ้นความอยากรู้อยากเห็นให้กับท่าน"}]}, {"dim": "คุณค่าด้านเงื่อนไข (Conditional Value)", "items": [{"n": 21, "text": "โครงการชีวาทัยทำให้ท่านรู้สึกว่าเหมาะกับการเริ่มต้นสร้างครอบครัว"}, {"n": 22, "text": "ช่วงเวลานี้เป็นจังหวะที่เหมาะสมสำหรับท่านในการพิจารณาโครงการของชีวาทัย"}, {"n": 23, "text": "ข้อเสนอพิเศษหรือโปรโมชั่นของชีวาทัยในช่วงเวลานี้ ตอบโจทย์ความต้องการในการตัดสินใจของท่าน"}, {"n": 24, "text": "เงื่อนไขการจองและการชำระเงินของชีวาทัย ตามที่ท่านได้รับทราบ เหมาะสมกับสถานการณ์ทางการเงินของท่าน"}, {"n": 25, "text": "กำหนดเวลาพร้อมเข้าอยู่ของโครงการชีวาทัย ตามที่ท่านได้รับทราบ สอดคล้องกับแผนการย้ายที่อยู่ของท่าน"}]}]}, "scaleLabels": {"5": "เห็นด้วยอย่างยิ่ง", "4": "เห็นด้วย", "3": "ไม่แน่ใจ", "2": "ไม่เห็นด้วย", "1": "ไม่เห็นด้วยอย่างยิ่ง"}, "thanks": "ผู้วิจัยขอขอบคุณที่ให้ความกรุณาในการตอบแบบสอบถามในครั้งนี้เป็นอย่างสูง"};
+const COLS = ["timestamp", "response_id", "status", "source", "entry_mode", "paper_id", "consent", "q01_gender", "q02_age", "q03_education", "q04_occupation", "q05_income", "q06_visited", "q07_project", "q08_project_type", "q09_stage", "q10_hometown", "q11_channel", "cx01", "cx02", "cx03", "cx04", "cx05", "cx06", "cx07", "cx08", "cx09", "cx10", "cx11", "cx12", "cx13", "cx14", "cx15", "cx16", "cx17", "cx18", "cx19", "cx20", "pv01", "pv02", "pv03", "pv04", "pv05", "pv06", "pv07", "pv08", "pv09", "pv10", "pv11", "pv12", "pv13", "pv14", "pv15", "pv16", "pv17", "pv18", "pv19", "pv20", "pv21", "pv22", "pv23", "pv24", "pv25", "started_at", "submitted_at", "duration_sec", "user_agent"];
+
+// ====== ตั้งค่า ======
+// ถ้าโฮสต์หน้านี้ไว้นอก Google (เช่น บนเว็บไซต์ของตนเอง) ให้ใส่ URL ของ Apps Script Web App ที่ deploy แล้ว
+// ถ้าเปิดผ่าน Apps Script โดยตรง (doGet) ไม่ต้องใส่ ระบบจะใช้ google.script.run ให้เอง
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbyV38LJPjoJJHXNlzxKGFz2yAw-J9GDXOwVBaNmy4mGCX_FqvsE68WIArvu-vizK31Xlg/exec";
+const STORE_KEY = "cw_is_form_v1";
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hasGAS = typeof google !== 'undefined' && google.script && google.script.run;
+const params = new URLSearchParams(location.search);
+
+// ---------- state ----------
+let state = { step: 0, a: {}, startedAt: null, source: '', entry: 'online', paperId: '', done: null, rid: null };
+try { const s = sessionStorage.getItem(STORE_KEY); if (s) state = Object.assign(state, JSON.parse(s)); } catch (e) {}
+function save() { try { sessionStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} window.claude?.hot?.snapshot?.(() => state); }
+function applyParams(p) {
+  if (p.src) state.source = p.src; if (p.entry === 'paper') state.entry = 'paper';
+  if (!state.source) state.source = hasGAS ? 'online' : (ENDPOINT ? 'online' : 'preview');
+}
+
+// ---------- screens ----------
+const CX = DATA.part2, PV = DATA.part3;
+const screens = [{ kind: 'intro' }, { kind: 'p1', qs: DATA.part1.questions.slice(0, 5), label: 'ตอนที่ 1 ข้อ 1 ถึง 5' }, { kind: 'p1', qs: DATA.part1.questions.slice(5), label: 'ตอนที่ 1 ข้อ 6 ถึง 11' }];
+CX.dims.forEach((d, i) => screens.push({ kind: 'likert', part: CX, dim: d, i, label: `ตอนที่ 2 ด้านที่ ${i + 1} จาก ${CX.dims.length}` }));
+PV.dims.forEach((d, i) => screens.push({ kind: 'likert', part: PV, dim: d, i, label: `ตอนที่ 3 ด้านที่ ${i + 1} จาก ${PV.dims.length}` }));
+screens.push({ kind: 'review' });
+const LAST = screens.length - 1;
+
+function render() {
+  const app = $('#app'), nav = $('#nav');
+  app.innerHTML = '';
+  if (state.done) { renderDone(app); nav.hidden = true; updateTop(100, state.done.kind === 'screened' ? 'สิ้นสุดแบบสอบถาม' : 'ส่งแบบสอบถามแล้ว', ''); window.scrollTo(0, 0); return; }
+  nav.hidden = false;
+  const sc = screens[state.step];
+  const pct = Math.round(state.step / LAST * 100);
+  if (sc.kind === 'intro') renderIntro(app);
+  else if (sc.kind === 'p1') renderPart1(app, sc);
+  else if (sc.kind === 'likert') renderLikert(app, sc);
+  else renderReview(app);
+  updateTop(pct, sc.kind === 'intro' ? 'แบบสอบถามเพื่อการวิจัย' : sc.kind === 'review' ? 'ตรวจสอบก่อนส่ง' : sc.label, `${pct}%`);
+  $('#btnBack').style.visibility = state.step === 0 ? 'hidden' : 'visible';
+  $('#btnNext').textContent = sc.kind === 'review' ? 'ส่งแบบสอบถาม' : (state.step === LAST - 1 ? 'ตรวจสอบและส่ง' : 'ถัดไป');
+  $('#btnNext').disabled = false;
+  window.scrollTo(0, 0);
+}
+function updateTop(pct, title, count) {
+  $('#bar i').style.width = pct + '%'; $('#bar').setAttribute('aria-valuenow', pct);
+  $('#stepTitle').textContent = title; $('#stepCount').textContent = count;
+}
+
+function renderIntro(app) {
+  const t = DATA.title;
+  app.innerHTML = `
+  <section class="card">
+    <div class="eyebrow">${esc(t[0])}</div>
+    <h1 class="title">${esc(t[1])}<br>${esc(t[2])}</h1>
+    <p class="lead">${esc(DATA.intro[0])}</p>
+    <p class="lead">${esc(DATA.intro[1])}</p>
+    <div><p class="sub" style="margin-bottom:6px">${esc(DATA.partsHead)}</p><ul class="parts">${DATA.parts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <p class="muted">ใช้เวลาตอบประมาณ 8 ถึง 10 นาที ระบบจะบันทึกคำตอบไว้ชั่วคราวระหว่างตอบ หากปิดหน้าจอโดยไม่ตั้งใจสามารถกลับมาตอบต่อได้บนอุปกรณ์เดิม</p>
+  </section>
+  <section class="card">
+    ${state.entry === 'paper' ? `<div class="field"><label for="paperId"><b>รหัสแบบสอบถามกระดาษ</b> (สำหรับผู้วิจัยคีย์ข้อมูลจากฉบับกระดาษ)</label><input id="paperId" inputmode="numeric" placeholder="เช่น P-001" value="${esc(state.paperId || '')}"></div>` : ''}
+    <div class="q" id="q-consent"><div class="qt"><span class="n">✓</span><span>${esc(DATA.consentQ)}</span></div>
+      <div class="opts">${DATA.consentOpts.map(o => opt('consent', o)).join('')}</div>
+      <div class="err">โปรดเลือกข้อใดข้อหนึ่งก่อนดำเนินการต่อ</div>
+    </div>
+  </section>`;
+  bindOpts(app);
+  if (state.entry === 'paper') $('#paperId').addEventListener('input', e => { state.paperId = e.target.value.trim(); save(); });
+}
+function opt(key, label) {
+  const on = state.a[key] === label;
+  return `<button type="button" class="opt" role="radio" aria-checked="${on}" data-key="${esc(key)}" data-val="${esc(label)}"><span class="dot"></span><span>${esc(label)}</span></button>`;
+}
+function bindOpts(root) {
+  root.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.key; state.a[k] = b.dataset.val; save();
+    root.querySelectorAll(`.opt[data-key="${CSS.escape(k)}"]`).forEach(x => x.setAttribute('aria-checked', String(x === b)));
+    b.closest('.q').classList.remove('missing');
+    if (k === 'q06_visited' || k === 'q07_project') render();
+  }));
+}
+function renderPart1(app, sc) {
+  const visited = state.a.q06_visited;
+  const skip = sc.qs[0].key === 'q06_visited' && visited && visited !== 'เคย';
+  const proj = state.a.q07_project;
+  app.innerHTML = `<section class="card">
+    <div><div class="eyebrow">${esc(DATA.part1.head)}</div><p class="muted">${esc(DATA.part1.instr)}</p></div>
+    ${sc.qs.map(q => {
+      if (skip && q.num > 6) return '';
+      const hint = (q.num === 8 || q.num === 9 || q.num === 11) && proj ? `<div class="hint">โครงการที่ท่านเลือกในข้อ 7: <b>${esc(proj)}</b></div>` : '';
+      return `<div class="q" id="q-${q.key}"><div class="qt"><span class="n">${q.num}</span><span>${esc(q.text)}</span></div>${hint}
+        <div class="opts">${q.options.map(o => opt(q.key, o)).join('')}</div><div class="err">โปรดตอบข้อนี้</div></div>`;
+    }).join('')}
+  </section>`;
+  bindOpts(app);
+}
+function renderLikert(app, sc) {
+  const p = sc.part, pre = p.prefix;
+  const legend = `<div class="legend">${[5, 4, 3, 2, 1].map(v => `<span><b>${v}</b>${esc(DATA.scaleLabels[v])}</span>`).join('')}</div>`;
+  app.innerHTML = `<section class="card">
+    <div><div class="eyebrow">${esc(p.head)}</div><h2 class="sub">${esc(sc.dim.dim)}</h2><p class="muted">${esc(p.instr)}</p></div>
+    ${legend}
+    ${state.a.q07_project ? `<p class="muted">โปรดประเมินจากประสบการณ์ที่ <b>${esc(state.a.q07_project)}</b> ตามที่ท่านเลือกไว้ในตอนที่ 1 ข้อ 7</p>` : ''}
+    ${sc.dim.items.map(it => {
+      const key = pre + String(it.n).padStart(2, '0'); const cur = state.a[key];
+      return `<div class="q" id="q-${key}"><div class="qt"><span class="n">${it.n}</span><span>${esc(it.text)}</span></div>
+        <div class="likert" role="radiogroup" aria-label="ข้อ ${it.n}">${[5, 4, 3, 2, 1].map(v => `<button type="button" role="radio" aria-checked="${cur == v}" data-key="${key}" data-val="${v}" aria-label="${v} ${esc(DATA.scaleLabels[v])}">${v}</button>`).join('')}</div>
+        <div class="picked" id="pk-${key}">${cur ? esc(cur + ' = ' + DATA.scaleLabels[cur]) : ''}</div><div class="err">โปรดเลือกระดับความคิดเห็นข้อนี้</div></div>`;
+    }).join('')}
+  </section>`;
+  app.querySelectorAll('.likert button').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.key, v = Number(b.dataset.val); state.a[k] = v; save();
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', String(x === b)));
+    $('#pk-' + k).textContent = v + ' = ' + DATA.scaleLabels[v];
+    b.closest('.q').classList.remove('missing');
+  }));
+}
+function renderReview(app) {
+  const n1 = DATA.part1.questions.filter(q => state.a[q.key]).length;
+  const n2 = count('cx', 20), n3 = count('pv', 25);
+  app.innerHTML = `<section class="card">
+    <div><div class="eyebrow">ตรวจสอบก่อนส่ง</div><h2 class="sub">คำตอบของท่านครบถ้วนแล้ว</h2></div>
+    <dl class="summary">
+      <dt>ตอนที่ 1 ข้อมูลทั่วไป</dt><dd>${n1} / 11 ข้อ</dd>
+      <dt>ตอนที่ 2 ประสบการณ์ลูกค้า</dt><dd>${n2} / 20 ข้อ</dd>
+      <dt>ตอนที่ 3 การรับรู้คุณค่าแบรนด์ชีวาทัย</dt><dd>${n3} / 25 ข้อ</dd>
+      <dt>โครงการที่ใช้เป็นฐานในการตอบ</dt><dd>${esc(state.a.q07_project || '')}</dd>
+    </dl>
+    <p class="muted">หากต้องการแก้ไข กดย้อนกลับเพื่อไปยังหน้าที่ต้องการ เมื่อกดส่งแล้วจะไม่สามารถแก้ไขคำตอบได้</p>
+    <div id="sendStatus"></div>
+  </section>`;
+}
+function count(pre, n) { let c = 0; for (let i = 1; i <= n; i++) if (state.a[pre + String(i).padStart(2, '0')]) c++; return c; }
+
+function renderDone(app) {
+  const d = state.done;
+  if (d.kind === 'declined') {
+    app.innerHTML = `<section class="card done"><div class="mark">✓</div><h2 class="sub">ขอขอบคุณ และสิ้นสุดแบบสอบถามเพียงเท่านี้</h2><p class="muted">ท่านไม่ได้ให้ความยินยอม ระบบไม่ได้บันทึกข้อมูลใด ๆ ของท่าน</p>${restartBtn()}</section>`;
+  } else if (d.kind === 'screened') {
+    app.innerHTML = `<section class="card done"><div class="mark">✓</div><h2 class="sub">ขอขอบคุณ และสิ้นสุดแบบสอบถามเพียงเท่านี้</h2><p class="muted">แบบสอบถามชุดนี้สำหรับผู้ที่เคยเข้าเยี่ยมชมโครงการหรือบ้านตัวอย่างของชีวาทัยด้วยตนเอง</p>${statusLine(d)}${restartBtn()}</section>`;
+  } else {
+    app.innerHTML = `<section class="card done"><div class="mark">✓</div><h2 class="sub">ส่งแบบสอบถามเรียบร้อยแล้ว</h2><p class="lead">${esc(DATA.thanks)}</p>${statusLine(d)}${restartBtn()}</section>`;
+  }
+  const rb = $('#restart'); if (rb) rb.addEventListener('click', () => { state = { step: 0, a: {}, startedAt: null, source: state.source, entry: state.entry, paperId: '', done: null, rid: null }; save(); render(); });
+}
+function statusLine(d) {
+  if (d.saved === 'server') return `<p><span class="status ok">บันทึกข้อมูลแล้ว · รหัส ${esc(d.rid)}</span></p>`;
+  if (d.saved === 'queued') return `<p><span class="status warn">ยังส่งไม่สำเร็จ เก็บไว้ในเครื่องนี้แล้ว จะส่งให้อัตโนมัติเมื่อเปิดหน้านี้อีกครั้งขณะมีอินเทอร์เน็ต</span></p>`;
+  return `<p><span class="status warn">โหมดทดสอบ ไม่ได้ส่งข้อมูลไปยัง Google Sheet</span></p>`;
+}
+function restartBtn() { return state.entry === 'paper' || state.source !== 'online' ? `<p><button type="button" class="btn" id="restart" style="max-width:260px;margin:4px auto 0;display:block">เริ่มแบบสอบถามชุดใหม่</button></p>` : ''; }
+
+// ---------- validation and navigation ----------
+function missingOn(sc) {
+  const miss = [];
+  if (sc.kind === 'intro') { if (!state.a.consent) miss.push('consent'); if (state.entry === 'paper' && !state.paperId) miss.push('paperId'); }
+  else if (sc.kind === 'p1') {
+    const skip = sc.qs[0].key === 'q06_visited' && state.a.q06_visited && state.a.q06_visited !== 'เคย';
+    sc.qs.forEach(q => { if (skip && q.num > 6) return; if (!state.a[q.key]) miss.push(q.key); });
+  } else if (sc.kind === 'likert') sc.dim.items.forEach(it => { const k = sc.part.prefix + String(it.n).padStart(2, '0'); if (!state.a[k]) miss.push(k); });
+  return miss;
+}
+function showMissing(miss) {
+  document.querySelectorAll('.q.missing').forEach(q => q.classList.remove('missing'));
+  miss.forEach(k => { const el = document.getElementById('q-' + k) || document.getElementById(k)?.closest('.field'); if (el) el.classList.add('missing'); });
+  const first = document.getElementById('q-' + miss[0]) || document.getElementById(miss[0]);
+  if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+$('#btnBack').addEventListener('click', () => { if (state.step > 0) { state.step--; save(); render(); } });
+$('#btnNext').addEventListener('click', async () => {
+  const sc = screens[state.step];
+  if (sc.kind === 'review') return submit();
+  const miss = missingOn(sc);
+  if (miss.length) return showMissing(miss);
+  if (sc.kind === 'intro') {
+    if (state.a.consent !== DATA.consentOpts[0]) { state.done = { kind: 'declined' }; save(); return render(); }
+    if (!state.startedAt) state.startedAt = new Date().toISOString();
+  }
+  if (sc.kind === 'p1' && sc.qs[0].key === 'q06_visited' && state.a.q06_visited !== 'เคย') return submit('screened');
+  state.step++; save(); render();
+});
+
+// ---------- submit ----------
+function payload(status) {
+  const now = new Date();
+  const started = state.startedAt ? new Date(state.startedAt) : now;
+  const rid = state.rid || (now.toISOString().replace(/[-:TZ.]/g, '').slice(0, 14) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase());
+  state.rid = rid;
+  const p = { response_id: rid, status: status === 'screened' ? 'คัดออก (ข้อ 6 ไม่เคย)' : 'สมบูรณ์', source: state.source, entry_mode: state.entry, paper_id: state.paperId || '',
+    consent: state.a.consent || '', started_at: started.toISOString(), submitted_at: now.toISOString(), duration_sec: Math.round((now - started) / 1000), user_agent: navigator.userAgent.slice(0, 160) };
+  COLS.forEach(c => { if (!(c in p)) p[c] = state.a[c] ?? ''; });
+  return p;
+}
+async function submit(status) {
+  const btn = $('#btnNext'); btn.disabled = true;
+  const box = $('#sendStatus'); if (box) box.innerHTML = '<p><span class="spin"></span> กำลังส่งข้อมูล โปรดรอสักครู่</p>';
+  const p = payload(status);
+  let saved;
+  try { await send(p); saved = 'server'; }
+  catch (e) { saved = ENDPOINT || hasGAS ? 'queued' : 'preview'; queue(p, saved); }
+  state.done = { kind: status === 'screened' ? 'screened' : 'complete', saved, rid: p.response_id }; save(); render();
+}
+function send(p) {
+  if (hasGAS) return new Promise((ok, no) => google.script.run.withSuccessHandler(r => r && r.ok ? ok(r) : no(new Error(r && r.error || 'server'))).withFailureHandler(no).submitResponse(p));
+  if (ENDPOINT) return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p) }).then(r => r.json()).then(r => { if (!r.ok) throw new Error(r.error || 'server'); return r; });
+  return Promise.reject(new Error('no endpoint'));
+}
+function queue(p, mode) {
+  try { const k = mode === 'preview' ? 'cw_is_preview' : 'cw_is_queue'; const q = JSON.parse(localStorage.getItem(k) || '[]'); q.push(p); localStorage.setItem(k, JSON.stringify(q)); } catch (e) {}
+}
+async function flushQueue() {
+  if (!(hasGAS || ENDPOINT)) return;
+  let q = []; try { q = JSON.parse(localStorage.getItem('cw_is_queue') || '[]'); } catch (e) { return; }
+  if (!q.length) return;
+  const rest = [];
+  for (const p of q) { try { await send(p); } catch (e) { rest.push(p); } }
+  try { localStorage.setItem('cw_is_queue', JSON.stringify(rest)); } catch (e) {}
+  showNotice(rest.length ? `มีคำตอบค้างส่ง ${rest.length} ชุด จะลองส่งอีกครั้งเมื่อเปิดหน้านี้` : `ส่งคำตอบที่ค้างไว้ ${q.length} ชุดเรียบร้อยแล้ว`);
+}
+function showNotice(t) { const n = $('#notice'); $('#noticeText').textContent = t; n.hidden = false; }
+
+// ---------- admin (?admin=1): export locally stored responses ----------
+function renderAdmin() {
+  let q = [], pv = []; try { q = JSON.parse(localStorage.getItem('cw_is_queue') || '[]'); pv = JSON.parse(localStorage.getItem('cw_is_preview') || '[]'); } catch (e) {}
+  const all = q.concat(pv);
+  const csv = [COLS.join(',')].concat(all.map(p => COLS.map(c => '"' + String(p[c] ?? '').replace(/"/g, '""') + '"').join(','))).join('\n');
+  const app = $('#app'); $('#nav').hidden = true; updateTop(0, 'โหมดผู้ดูแล', '');
+  app.innerHTML = `<section class="card admin"><h2 class="sub">คำตอบที่เก็บไว้ในเครื่องนี้</h2>
+    <dl class="summary"><dt>ค้างส่ง (ส่งไม่สำเร็จ)</dt><dd>${q.length}</dd><dt>โหมดทดสอบ</dt><dd>${pv.length}</dd></dl>
+    <p class="muted">คัดลอกเป็น CSV แล้ววางใน Google Sheet ได้ (ข้อมูล > แยกข้อความเป็นคอลัมน์) หรือเปิดหน้านี้ขณะมีอินเทอร์เน็ตเพื่อให้ระบบส่งคำตอบที่ค้างให้เอง</p>
+    <div class="in" style="display:flex;gap:10px"><button type="button" class="btn primary" id="copyCsv">คัดลอก CSV</button><button type="button" class="btn" id="clearLocal">ล้างข้อมูลในเครื่อง</button></div>
+    <pre>${esc(csv.slice(0, 4000))}${csv.length > 4000 ? '\n…' : ''}</pre></section>`;
+  $('#copyCsv').addEventListener('click', async () => { try { await navigator.clipboard.writeText(csv); $('#copyCsv').textContent = 'คัดลอกแล้ว'; } catch (e) { $('#copyCsv').textContent = 'คัดลอกไม่ได้ ให้เลือกข้อความด้านล่างแทน'; } });
+  $('#clearLocal').addEventListener('click', () => { try { localStorage.removeItem('cw_is_queue'); localStorage.removeItem('cw_is_preview'); } catch (e) {} renderAdmin(); });
+}
+
+// ---------- boot ----------
+function start(hot) {
+  if (hot && hot.a) state = Object.assign(state, hot);
+  const p = Object.fromEntries(params.entries());
+  const go = () => { applyParams(p); if (p.admin) return renderAdmin(); if (!hasGAS && !ENDPOINT) showNotice('โหมดทดสอบ: หน้านี้ยังไม่ได้เชื่อมกับ Google Sheet คำตอบจะไม่ถูกส่ง'); render(); flushQueue(); };
+  if (hasGAS && google.script.url) google.script.url.getLocation(loc => { Object.assign(p, loc.parameter ? Object.fromEntries(Object.entries(loc.parameter).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v])) : {}); go(); });
+  else go();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
