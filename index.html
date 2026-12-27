@@ -2,87 +2,191 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>แบบสอบถามประสบการณ์ลูกค้าชีวาทัย</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>แบบสอบถามเพื่อการวิจัย · ประสบการณ์ลูกค้าและการรับรู้คุณค่าแบรนด์ชีวาทัย</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FAF6F3">
+<meta property="og:title" content="แบบสอบถามเพื่อการวิจัย ประสบการณ์ลูกค้าและการรับรู้คุณค่าแบรนด์ชีวาทัย">
+<meta property="og:description" content="แบบสอบถามของนักศึกษาปริญญาโท มหาวิทยาลัยกรุงเทพ ใช้เวลาประมาณ 8–10 นาที ไม่เก็บชื่อหรือข้อมูลระบุตัวบุคคล">
 <meta name="claude:search" content="แบบสอบถามออนไลน์สำหรับงานวิจัยเรื่องความสัมพันธ์ระหว่างประสบการณ์ลูกค้าและการรับรู้คุณค่าแบรนด์ชีวาทัยของผู้บริโภคเจเนอเรชันวายในเขตกรุงเทพมหานคร ตอบทีละหน้าบนมือถือ มีข้อมูลทั่วไป 11 ข้อ และข้อความวัด 45 ข้อแบบมาตราส่วน 5 ระดับ แถบความคืบหน้าด้านบน ปุ่มย้อนกลับและถัดไปด้านล่าง เป็นหน้าแบบฟอร์มสำรวจ (survey form) แบบ wizard">
+<!--FONT-->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!--/FONT-->
 <style>
-/* Plan: one column, max 640px, sticky progress on top and sticky nav at bottom; one dimension per screen; large touch targets. */
-:root{--bg:#F3F6F5;--card:#FFFFFF;--ink:#17302D;--muted:#5E6F6C;--line:#D5DFDC;--accent:#0E6B66;--accent-ink:#FFFFFF;--accent-soft:#E1F0EE;--warn:#9A4A12;--warn-soft:#FBF0E4;--danger:#B3261E;--danger-soft:#FCEBE9;--ok:#1E7A4B;--ok-soft:#E4F4EA;--shadow:0 1px 2px rgba(23,48,45,.06),0 8px 24px -12px rgba(23,48,45,.18);--font:"Sarabun","Segoe UI",Tahoma,Arial,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A19;--card:#172423;--ink:#E7EFED;--muted:#9FB1AE;--line:#2C3D3B;--accent:#5FC2BB;--accent-ink:#0B1B1A;--accent-soft:#1A3331;--warn:#F0B27A;--warn-soft:#3A2A1A;--danger:#F28B82;--danger-soft:#3B1F1D;--ok:#7AD3A0;--ok-soft:#1B3528;--shadow:none;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0F1A19;--card:#172423;--ink:#E7EFED;--muted:#9FB1AE;--line:#2C3D3B;--accent:#5FC2BB;--accent-ink:#0B1B1A;--accent-soft:#1A3331;--warn:#F0B27A;--warn-soft:#3A2A1A;--danger:#F28B82;--danger-soft:#3B1F1D;--ok:#7AD3A0;--ok-soft:#1B3528;--shadow:none;color-scheme:dark}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+/* Plan: one column (max 720px), cream background with soft brand-red glow, glass cards, sticky progress on top and fixed nav at bottom; one dimension per screen; large touch targets. */
+:root{
+  --brand:#ED1C24;--brand-deep:#B8272D;--brand-dark:#8E1A20;
+  --ink:#312C29;--muted:#6B6462;--line:#EBDFDC;--line-strong:#DCCBC7;
+  --bg:#FAF6F3;--paper:#FFFFFF;--glass:rgba(255,255,255,.86);
+  --tint:#FDEDEE;--tint-2:#FFF7F5;--gold:#C9A66B;--gold-soft:#F6EBD8;
+  --warn:#9A4A12;--warn-soft:#FBF0E4;--danger:#B3261E;--danger-soft:#FCEBE9;--ok:#1E7A4B;--ok-soft:#E4F4EA;
+  --shadow:0 1px 2px rgba(49,44,41,.05),0 14px 36px -16px rgba(184,39,45,.22);
+  --r:18px;--font:"Prompt","Segoe UI",Tahoma,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+body{min-height:100dvh;position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 520px at 85% -10%,rgba(237,28,36,.13),transparent 60%),
+  radial-gradient(700px 480px at -10% 30%,rgba(201,166,107,.18),transparent 60%),
+  radial-gradient(600px 400px at 60% 110%,rgba(237,28,36,.08),transparent 60%),
+  linear-gradient(180deg,#FBF5F2 0%,var(--bg) 40%,#FBF4F0 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background:
+  radial-gradient(2px 2px at 12% 22%,#fff 50%,transparent 52%),
+  radial-gradient(2px 2px at 88% 18%,#fff 50%,transparent 52%),
+  radial-gradient(1.5px 1.5px at 72% 64%,#fff 50%,transparent 52%),
+  radial-gradient(2px 2px at 22% 78%,#fff 50%,transparent 52%)}
 h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance}p{margin:0}
-button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid rgba(237,28,36,.45);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
 <style>
-.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
-.top .in{max-width:640px;margin:0 auto;padding:10px 16px 8px;display:flex;flex-direction:column;gap:6px}
-.top .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--muted)}
-.top .row b{color:var(--ink);font-weight:600}
-.bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .3s ease}
-.notice{max-width:640px;margin:12px auto 0;padding:0 16px}
-.notice div{background:var(--warn-soft);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);border-radius:10px;padding:10px 12px;font-size:14px}
+.top{position:sticky;top:0;z-index:6;background:rgba(255,255,255,.78);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(220,203,199,.6)}
+.top .in{max-width:720px;margin:0 auto;padding:10px 16px 9px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.mark{display:flex;align-items:center;gap:8px;min-width:0}
+.mark .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-deep));display:grid;place-items:center;flex:none;box-shadow:0 6px 14px -6px rgba(184,39,45,.55)}
+.mark .logo svg{width:18px;height:18px}
+.mark b{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mark b span{color:var(--brand-deep)}
+.prog{display:flex;align-items:center;gap:10px;min-width:0}
+.prog .lbl{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.track{position:relative;flex:1;height:8px;border-radius:999px;background:var(--line);min-width:60px}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--brand-deep),var(--brand));transition:width .35s ease}
+.track .runner{position:absolute;top:50%;left:0;width:26px;height:26px;margin-left:-13px;transform:translateY(-50%);transition:left .35s ease;filter:drop-shadow(0 3px 5px rgba(184,39,45,.35))}
+.pct{font-size:14px;font-weight:700;color:var(--brand-deep);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.help{width:36px;height:36px;border-radius:50%;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:16px}
+@media (max-width:560px){.top .in{grid-template-columns:1fr auto;gap:8px}.mark{display:none}.prog .lbl{display:none}}
+.notice{max-width:720px;margin:12px auto 0;padding:0 16px}
+.notice div{background:var(--warn-soft);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);border-radius:12px;padding:10px 12px;font-size:14px}
 </style>
 <header class="top">
   <div class="in">
-    <div class="row"><b id="stepTitle">แบบสอบถามเพื่อการวิจัย</b><span id="stepCount"></span></div>
-    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i></i></div>
+    <div class="mark"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span><b id="stepTitle">แบบสอบถาม<span>เพื่อการวิจัย</span></b></div>
+    <div class="prog"><span class="lbl">ความคืบหน้า</span>
+      <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i></i><svg class="runner" id="runner" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#fff" stroke="#ED1C24" stroke-width="1.5"/><path d="M7 13.2 13 8l6 5.2" fill="none" stroke="#ED1C24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.8 12.4V18h8.4v-5.6" fill="none" stroke="#B8272D" stroke-width="2" stroke-linejoin="round"/><path d="M11.8 18v-3h2.4v3" fill="none" stroke="#B8272D" stroke-width="2" stroke-linejoin="round"/></svg></div>
+      <span class="pct" id="stepCount">0%</span>
+    </div>
+    <button class="help" type="button" id="btnHelp" aria-label="อ่านคำชี้แจงการวิจัย" title="คำชี้แจงการวิจัย">?</button>
   </div>
 </header>
 <div class="notice" id="notice" hidden><div id="noticeText"></div></div>
 
 <style>
-main{max-width:640px;margin:0 auto;padding:16px 16px 120px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px 18px;display:flex;flex-direction:column;gap:16px}
+main{max-width:720px;margin:0 auto;padding:18px 16px 128px}
+.card{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;display:flex;flex-direction:column;gap:16px}
 .card+.card{margin-top:14px}
-.eyebrow{font-size:13px;letter-spacing:.02em;color:var(--accent);font-weight:600;text-transform:none}
-.title{font-size:22px;font-weight:700}.sub{font-size:18px;font-weight:600}
-.lead{color:var(--ink)}.muted{color:var(--muted);font-size:15px}
-ul.parts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
-ul.parts li{display:flex;gap:10px;align-items:flex-start}ul.parts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:11px;flex:none}
-.q{display:flex;flex-direction:column;gap:10px;padding:14px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0;padding-top:0}
-.q .qt{display:flex;gap:10px;font-weight:600}.q .qt .n{flex:none;min-width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:14px;font-weight:700}
-.q .hint{font-size:14px;color:var(--muted);margin-left:38px}
-.opts{display:flex;flex-direction:column;gap:8px;margin-left:38px}
-.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);text-align:left;color:var(--ink);width:100%;line-height:1.4}
-.opt .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}.opt .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:transparent}
-.opt[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}.opt[aria-checked="true"] .dot{border-color:var(--accent)}.opt[aria-checked="true"] .dot::after{background:var(--accent)}
-.q.missing .opts .opt,.q.missing .likert button{border-color:var(--danger)}.q .err{display:none;color:var(--danger);font-size:14px;margin-left:38px}.q.missing .err{display:block}
-.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.25}
-.legend b{display:block;font-size:16px;color:var(--ink)}
-.likert{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-left:38px}
-.likert button{height:52px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
-.likert button[aria-checked="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.picked{margin-left:38px;font-size:14px;color:var(--accent);min-height:20px;font-weight:600}
-@media (max-width:400px){.opts,.likert,.picked,.q .hint,.q .err{margin-left:0}.likert button{height:48px;font-size:18px}}
-.field{display:flex;flex-direction:column;gap:6px}.field input{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+@media (max-width:480px){.card{padding:18px 16px}}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:var(--tint);color:var(--brand-deep);font-size:13px;font-weight:600;border:1px solid rgba(237,28,36,.18);width:max-content}
+.badge svg{width:15px;height:15px}
+/* hero (intro) */
+.hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:center;padding:6px 0 4px}
+.hero .copy{display:flex;flex-direction:column;gap:12px}
+.hero .pre{font-size:15px;color:var(--muted);font-weight:500}
+.hero h1{font-size:clamp(22px,5.2vw,30px);font-weight:700;line-height:1.28;letter-spacing:-.01em}
+.hero h1 .hl{font-style:normal;color:var(--brand-deep)}
+.hero h1 .hl.big{display:block;font-size:1.12em;color:var(--brand)}
+.hero .subt{font-size:clamp(16px,3.6vw,19px);color:var(--ink);font-weight:500}
+.hero .art{position:relative;aspect-ratio:1;max-width:300px;width:100%;justify-self:end}
+.hero .art::before{content:"";position:absolute;inset:8% 6% 2%;border-radius:40% 45% 42% 48%;background:radial-gradient(closest-side,rgba(237,28,36,.16),rgba(237,28,36,.04) 70%,transparent)}
+.hero .art img,.hero .art svg{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px 14px;color:var(--muted);font-size:14px;align-items:center}
+.chips span{display:inline-flex;align-items:center;gap:6px}.chips svg{width:17px;height:17px;color:var(--brand-deep)}
+.chips b{color:var(--ink);font-weight:600}
+@media (max-width:600px){.hero{grid-template-columns:1fr;gap:6px}.hero .art{max-width:210px;justify-self:center;order:-1;margin-top:-6px}}
+.sec{display:flex;align-items:center;gap:10px}
+.sec .ico{width:36px;height:36px;border-radius:11px;background:var(--tint);color:var(--brand-deep);display:grid;place-items:center;flex:none}
+.sec .ico svg{width:19px;height:19px}
+.sec h2{font-size:19px;font-weight:600}
+.lead{color:var(--ink);font-size:15.5px}.muted{color:var(--muted);font-size:14.5px}
+ul.parts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+ul.parts li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
+ul.parts li i{flex:none;font-style:normal;min-width:62px;color:var(--brand-deep);font-weight:600}
+.fine{display:flex;gap:8px;align-items:flex-start;padding-top:12px;border-top:1px dashed var(--line-strong);color:var(--muted);font-size:13.5px}
+.fine svg{width:17px;height:17px;flex:none;margin-top:3px;color:var(--brand-deep)}
+/* screen heading */
+.shead{display:flex;flex-direction:column;gap:4px;padding:4px 2px 12px}
+.shead .eyebrow{font-size:13.5px;font-weight:600;color:var(--brand-deep)}
+.shead .eyebrow em{font-style:normal;color:var(--muted);font-weight:500}
+.shead .eyebrow em::before{content:"|";margin:0 8px;color:var(--line-strong)}
+.shead h2{font-size:clamp(20px,4.6vw,26px);font-weight:700}
+.shead p{color:var(--muted);font-size:14.5px}
+/* questions */
+.q{display:flex;flex-direction:column;gap:11px;padding:16px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0;padding-top:0}
+.q .qt{display:flex;gap:11px;font-weight:500;font-size:15.5px;align-items:flex-start}
+.q .qt .n{flex:none;min-width:28px;height:28px;padding:0 7px;border-radius:9px;background:var(--tint);color:var(--brand-deep);display:grid;place-items:center;font-size:13.5px;font-weight:700;margin-top:1px}
+.q .hint{font-size:13.5px;color:var(--muted);margin-left:39px}
+.opts{display:grid;grid-template-columns:1fr;gap:8px;margin-left:39px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:11px;padding:11px 14px;border:1.5px solid var(--line-strong);border-radius:14px;background:var(--paper);text-align:left;color:var(--ink);width:100%;line-height:1.4;font-size:15px;transition:border-color .15s,background .15s,transform .05s}
+.opt:active{transform:scale(.99)}
+.opt .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line-strong);display:grid;place-items:center;background:#fff}.opt .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:transparent}
+.opt[aria-checked="true"]{border-color:var(--brand);background:var(--tint-2);box-shadow:0 0 0 3px rgba(237,28,36,.10)}.opt[aria-checked="true"] .dot{border-color:var(--brand)}.opt[aria-checked="true"] .dot::after{background:var(--brand)}
+.q.missing .opts .opt,.q.missing .likert button{border-color:var(--danger)}.q .err{display:none;color:var(--danger);font-size:13.5px;margin-left:39px}.q.missing .err{display:block}
+.scale{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--muted);padding:10px 12px;border-radius:12px;background:var(--gold-soft);border:1px solid rgba(201,166,107,.35)}
+.scale b{color:var(--ink);font-weight:600}
+.base{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--muted)}.base svg{width:17px;height:17px;flex:none;margin-top:4px;color:var(--brand-deep)}.base b{color:var(--ink)}
+.likert{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-left:39px}
+.likert button{min-height:66px;padding:7px 3px 6px;border:1.5px solid var(--line-strong);border-radius:13px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:border-color .15s,background .15s,transform .05s}
+.likert button:active{transform:scale(.98)}
+.likert button b{font-size:21px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.likert button small{font-size:10.5px;line-height:1.15;color:var(--muted);text-align:center;overflow-wrap:anywhere}
+.likert button[aria-checked="true"]{background:linear-gradient(180deg,var(--brand),var(--brand-deep));color:#fff;border-color:var(--brand-deep);box-shadow:0 8px 18px -10px rgba(184,39,45,.7)}
+.likert button[aria-checked="true"] small{color:rgba(255,255,255,.92)}
+.picked{display:none}
+@media (max-width:420px){.opts,.likert,.q .hint,.q .err{margin-left:0}.opts.two:not(.tight){grid-template-columns:1fr}.likert{gap:5px}.likert button{min-height:62px;border-radius:11px}.likert button b{font-size:19px}.likert button small{font-size:10px}}
+.saved{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;padding:10px 6px 0}
+.saved svg{width:16px;height:16px;color:var(--ok)}
+.field{display:flex;flex-direction:column;gap:6px}.field input{font:inherit;padding:12px 14px;border:1.5px solid var(--line-strong);border-radius:12px;background:var(--paper);color:var(--ink)}
 .summary{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px 12px;font-size:15px;align-items:start}.summary dt{color:var(--muted)}.summary dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600}
 .status.ok{background:var(--ok-soft);color:var(--ok)}.status.warn{background:var(--warn-soft);color:var(--warn)}.status.bad{background:var(--danger-soft);color:var(--danger)}
-.done{text-align:center;gap:12px}.done .mark{width:72px;height:72px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;margin:4px auto 0;font-size:34px}
-.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;display:inline-block;vertical-align:middle}@keyframes sp{to{transform:rotate(360deg)}}
+.done{text-align:center;gap:12px;align-items:center}
+.done .mark2{width:84px;height:84px;border-radius:50%;background:linear-gradient(180deg,var(--tint),#fff);color:var(--brand);display:grid;place-items:center;margin:4px auto 0;box-shadow:0 10px 24px -12px rgba(184,39,45,.5)}
+.done .mark2 svg{width:40px;height:40px}
+.done h2{font-size:22px;font-weight:700}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:sp 1s linear infinite;display:inline-block;vertical-align:middle}@keyframes sp{to{transform:rotate(360deg)}}
 .admin pre{white-space:pre-wrap;font-size:12px;background:var(--bg);padding:10px;border-radius:8px;max-height:200px;overflow:auto}
+/* help modal */
+.modal{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:16px;background:rgba(49,44,41,.45);backdrop-filter:blur(4px)}
+.modal.open{display:grid}
+.modal .box{background:var(--paper);border-radius:20px;max-width:620px;width:100%;max-height:min(80dvh,720px);display:flex;flex-direction:column;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.modal .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+.modal .hd h2{font-size:18px;font-weight:600}
+.modal .x{width:34px;height:34px;border-radius:50%;border:0;background:var(--tint);color:var(--brand-deep);font-size:18px;font-weight:700}
+.modal .bd{padding:14px 18px 18px;overflow:auto;display:flex;flex-direction:column;gap:12px;font-size:15px}
 </style>
 <main id="app" aria-live="polite"></main>
 
 <style>
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-.nav .in{max-width:640px;margin:0 auto;display:flex;gap:10px}
-.btn{flex:1;height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:17px}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.btn.primary:disabled{opacity:.6;cursor:default}
-.btn.ghost{flex:0 0 auto;padding:0 18px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,255,255,.85);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid rgba(220,203,199,.6);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nav .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.nav.solo .in{grid-template-columns:1fr}.nav.solo #btnBack,.nav.solo .count{display:none}.nav.solo .btn.primary{width:100%;max-width:460px;margin:0 auto}
+.count{text-align:center;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.count b{color:var(--brand-deep);font-weight:700}
+.btn{height:50px;white-space:nowrap;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--paper);color:var(--ink);font-weight:600;font-size:16px;padding:0 22px;transition:transform .05s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(180deg,var(--brand),var(--brand-deep));color:#fff;border-color:var(--brand-deep);box-shadow:0 10px 22px -10px rgba(184,39,45,.75);min-width:150px}
+.btn.primary:disabled{opacity:.6;cursor:default;box-shadow:none}
+.btn.ghost{padding:0 18px}
+@media (max-width:420px){.btn{padding:0 14px;font-size:15px}.btn.primary{min-width:118px}.count{font-size:12px}}
 </style>
 <footer class="nav" id="nav">
   <div class="in">
     <button class="btn ghost" id="btnBack" type="button">ย้อนกลับ</button>
+    <div class="count" id="answered"></div>
     <button class="btn primary" id="btnNext" type="button">ถัดไป</button>
   </div>
 </footer>
+
+<div class="modal" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="box">
+    <div class="hd"><h2 id="helpTitle">คำชี้แจงการวิจัย</h2><button type="button" class="x" id="helpClose" aria-label="ปิด">×</button></div>
+    <div class="bd" id="helpBody"></div>
+  </div>
+</div>
 
 <script>
 const DATA = {"title": ["แบบสอบถามเพื่อการวิจัย", "เรื่อง ความสัมพันธ์ระหว่างประสบการณ์ลูกค้า และการรับรู้คุณค่าแบรนด์ ชีวาทัย", "ของผู้บริโภคเจเนอเรชันวาย ในเขตกรุงเทพมหานคร"], "intro": ["แบบสอบถามชุดนี้เป็นส่วนหนึ่งของวิชา SBC 712 (Independent Study) การค้นคว้าอิสระของนักศึกษาปริญญาโท หลักสูตรนิเทศศาสตรมหาบัณฑิต สาขาวิชาการบริหารแบรนด์และการสื่อสารเชิงกลยุทธ์ มหาวิทยาลัยกรุงเทพ โดยมีวัตถุประสงค์เพื่อศึกษาความสัมพันธ์ระหว่างประสบการณ์ลูกค้าและการรับรู้คุณค่าแบรนด์ชีวาทัยของผู้บริโภคเจเนอเรชันวายในเขตกรุงเทพมหานคร", "ผู้วิจัยขอความร่วมมือจากท่านในการให้ข้อมูลตามความเป็นจริงมากที่สุด การตอบเป็นไปโดยสมัครใจ ท่านสามารถยุติการตอบได้ทุกเมื่อ แบบสอบถามไม่ถามชื่อ นามสกุล หมายเลขโทรศัพท์ หรือข้อมูลที่ใช้ระบุตัวบุคคล ข้อมูลทั้งหมดจะเก็บรักษาเป็นความลับ นำเสนอในภาพรวมเพื่อการศึกษาเท่านั้น และการตอบหรือไม่ตอบไม่มีผลต่อการรับบริการใด ๆ จากบริษัท การศึกษานี้ดำเนินการในฐานะงานวิชาการ ไม่ใช่การสำรวจของบริษัท"], "partsHead": "แบบสอบถามชุดนี้ แบ่งออกเป็น 3 ตอน ดังนี้", "parts": ["ตอนที่ 1 ข้อมูลทั่วไปของผู้ตอบแบบสอบถาม (11 ข้อ)", "ตอนที่ 2 คำถามเกี่ยวกับประสบการณ์ลูกค้า (20 ข้อ)", "ตอนที่ 3 คำถามเกี่ยวกับการรับรู้คุณค่าแบรนด์ชีวาทัย (25 ข้อ)"], "consentQ": "การยินยอมเข้าร่วมการวิจัย ข้าพเจ้าได้อ่านคำชี้แจงข้างต้นแล้ว", "consentOpts": ["ยินยอมตอบแบบสอบถาม", "ไม่ยินยอม (ขอขอบคุณ และสิ้นสุดแบบสอบถามเพียงเท่านี้)"], "part1": {"head": "ตอนที่ 1 ข้อมูลทั่วไปของผู้ตอบแบบสอบถาม", "instr": "คำชี้แจง โปรดทำเครื่องหมาย ในช่องที่ตรงกับความจริงของท่านเพียงข้อละ 1 ช่อง", "questions": [{"key": "q01_gender", "text": "เพศ", "num": 1, "options": ["ชาย", "หญิง", "เพศหลากหลาย"]}, {"key": "q02_age", "text": "อายุ", "num": 2, "options": ["30 – 33 ปี", "34 – 37 ปี", "38 – 41 ปี", "42 – 45 ปี"]}, {"key": "q03_education", "text": "ระดับการศึกษาสูงสุด", "num": 3, "options": ["ต่ำกว่าปริญญาตรี", "ปริญญาตรี", "สูงกว่าปริญญาตรี"]}, {"key": "q04_occupation", "text": "อาชีพ", "num": 4, "options": ["พนักงานบริษัทเอกชน", "ข้าราชการ", "พนักงานรัฐวิสาหกิจ", "เจ้าของธุรกิจ / ค้าขาย", "ผู้ประกอบอาชีพอิสระ"]}, {"key": "q05_income", "text": "รายได้เฉลี่ยต่อเดือน", "num": 5, "options": ["ไม่เกิน 30,000 บาท", "30,001 – 50,000 บาท", "50,001 – 80,000 บาท", "80,001 – 120,000 บาท", "มากกว่า 120,000 บาท"]}, {"key": "q06_visited", "text": "ท่านเคยเข้าเยี่ยมชมโครงการหรือบ้านตัวอย่างของชีวาทัยด้วยตนเองหรือไม่", "num": 6, "options": ["เคย", "ไม่เคย (ขอขอบคุณ และสิ้นสุดแบบสอบถามเพียงเท่านี้)"]}, {"key": "q07_project", "text": "โครงการชีวาทัยที่ท่านเคยเข้าเยี่ยมชมด้วยตนเองครั้งล่าสุด (เลือกเพียง 1 โครงการ และโปรดใช้โครงการนี้เป็นฐานในการตอบตอนที่ 2 และตอนที่ 3)", "num": 7, "options": ["ชีวาทัย ฮอลล์มาร์ค เอกมัย-รามอินทรา", "ชีวาทัย ปิ่นเกล้า", "ชีวาทัย ฮอลล์มาร์ค ลาดพร้าว-โชคชัย 4 เฟส 2", "ชีวา โฮม รังสิต-ปทุม", "ชีวา โฮม กรุงเทพ-ปทุม", "ชีวา โฮม สุขสวัสดิ์-ประชาอุทิศ", "ชีวาวัลย์ ปิ่นเกล้า-สาทร"]}, {"key": "q08_project_type", "text": "ประเภทของโครงการที่ท่านเลือกในข้อ 7", "num": 8, "options": ["คอนโดมิเนียม", "บ้านแนวราบ (บ้านเดี่ยว บ้านแฝด ทาวน์โฮม)"]}, {"key": "q09_stage", "text": "ขั้นตอนสูงสุดที่ท่านเคยดำเนินการกับโครงการในข้อ 7 (เลือกได้เพียงข้อเดียวเท่านั้น)", "num": 9, "options": ["เคยเข้าชมหรือพิจารณา แต่ยังไม่เคยจอง", "เคยจอง", "เคยทำสัญญา", "รับโอนแล้ว แต่ยังไม่เข้าอยู่อาศัย", "รับโอนและเข้าอยู่อาศัยแล้ว"]}, {"key": "q10_hometown", "text": "ภูมิลำเนาเดิมของท่าน", "num": 10, "options": ["กรุงเทพมหานคร", "ปริมณฑล", "ต่างจังหวัด"]}, {"key": "q11_channel", "text": "ช่องทางหลักที่ทำให้ท่านรู้จักโครงการในข้อ 7 (เลือกได้เพียงข้อเดียวเท่านั้น)", "num": 11, "options": ["เว็บไซต์หรือสื่อสังคมออนไลน์ของบริษัท", "ป้ายโฆษณาหรือสื่อนอกบ้าน", "คนรู้จักแนะนำ", "งานแสดงหรือบูธของโครงการ"]}]}, "part2": {"head": "ตอนที่ 2 คำถามเกี่ยวกับประสบการณ์ลูกค้า", "instr": "คำชี้แจง โปรดทำเครื่องหมาย เพียง 1 ช่องต่อข้อ ตามระดับคะแนนดังนี้", "scale": "5 = เห็นด้วยอย่างยิ่ง 4 = เห็นด้วย 3 = ไม่แน่ใจ 2 = ไม่เห็นด้วย 1 = ไม่เห็นด้วยอย่างยิ่ง", "prefix": "cx", "dims": [{"dim": "ประสบการณ์จากผลิตภัณฑ์ (Product Experience)", "items": [{"n": 1, "text": "แบบบ้านหรือห้องชุดที่ท่านเห็นในบ้านตัวอย่างตรงกับความคาดหวังในการอยู่อาศัยของท่าน"}, {"n": 2, "text": "การจัดพื้นที่ใช้สอยของบ้านหรือห้องชุดตัวอย่างเหมาะกับการอยู่อาศัยจริง"}, {"n": 3, "text": "วัสดุหรืออุปกรณ์ตัวอย่างที่ท่านได้เห็นหรือสัมผัสระหว่างเข้าชม สอดคล้องกับราคาและภาพลักษณ์ของโครงการ"}, {"n": 4, "text": "รูปแบบการออกแบบและการตกแต่งของบ้านตัวอย่างมีความทันสมัยที่มีเอกลักษณ์โดดเด่น"}, {"n": 5, "text": "พื้นที่ส่วนกลางของโครงการ ตามที่ท่านได้เห็นหรือได้รับการนำเสนอ มีการออกแบบที่เอื้อต่อการใช้งานในชีวิตประจำวัน"}]}, {"dim": "ประสบการณ์จากขั้นตอนการให้บริการ (Service Process Experience)", "items": [{"n": 6, "text": "การติดต่อนัดหมายเพื่อเข้าเยี่ยมชมโครงการง่ายและรวดเร็ว"}, {"n": 7, "text": "โครงการจัดเตรียมข้อมูลไว้อย่างครบถ้วน ชัดเจน"}, {"n": 8, "text": "ขั้นตอนการแจ้งราคาและเงื่อนไขการจองมีความชัดเจน"}, {"n": 9, "text": "การเข้าเยี่ยมชมโครงการไม่ยุ่งยากหรือซับซ้อน"}, {"n": 10, "text": "การติดต่อเพื่อขอข้อมูลด้านการจองหรือทำสัญญา สะดวก ไม่ยุ่งยาก"}]}, {"dim": "ประสบการณ์จากสภาพแวดล้อมในการซื้อที่อยู่อาศัย (Purchase Environment Experience)", "items": [{"n": 11, "text": "สำนักงานขายและบ้านตัวอย่างมีความสะอาดและเป็นระเบียบ"}, {"n": 12, "text": "พื้นที่ต้อนรับลูกค้าของโครงการมีความสะดวกสบาย"}, {"n": 13, "text": "บรรยากาศภายในสำนักงานขายเหมาะแก่การรับฟังข้อมูลโดยไม่มีสิ่งรบกวน"}, {"n": 14, "text": "โครงการจัดทำป้ายหรือเลือกใช้สื่อเพื่อนำเสนอข้อมูลให้เข้าใจได้ง่ายขึ้น"}, {"n": 15, "text": "การเดินทางเพื่อเข้าเยี่ยมชมโครงการมีความสะดวก"}]}, {"dim": "ประสบการณ์จากการให้บริการจากพนักงาน (Employee Service Experience)", "items": [{"n": 16, "text": "พนักงานขายมีความรู้เกี่ยวกับโครงการเป็นอย่างดี"}, {"n": 17, "text": "พนักงานอธิบายรายละเอียดโครงการให้ท่านเข้าใจได้ง่าย"}, {"n": 18, "text": "พนักงานให้คำแนะนำที่ตรงกับความต้องการของท่าน"}, {"n": 19, "text": "พนักงานให้บริการด้วยความเต็มใจและสุภาพ"}, {"n": 20, "text": "พนักงานไม่เร่งรัดหรือกดดันให้ท่านตัดสินใจ"}]}]}, "part3": {"head": "ตอนที่ 3 คำถามเกี่ยวกับการรับรู้คุณค่าแบรนด์ชีวาทัย", "instr": "คำชี้แจง โปรดทำเครื่องหมาย เพียง 1 ช่องต่อข้อ ตามระดับคะแนนดังนี้", "scale": "5 = เห็นด้วยอย่างยิ่ง 4 = เห็นด้วย 3 = ไม่แน่ใจ 2 = ไม่เห็นด้วย 1 = ไม่เห็นด้วยอย่างยิ่ง", "prefix": "pv", "dims": [{"dim": "คุณค่าทางด้านการใช้งาน (Functional Value)", "items": [{"n": 1, "text": "ท่านรู้สึกได้ว่าบ้านหรือห้องชุดของชีวาทัยมีคุณภาพ งานก่อสร้างที่แข็งแรงและได้มาตรฐาน"}, {"n": 2, "text": "พื้นที่ใช้สอยของบ้านหรือห้องชุดของชีวาทัยเหมาะกับการใช้ชีวิตประจำวันของท่าน"}, {"n": 3, "text": "ทำเลที่ตั้งของโครงการชีวาทัยสะดวกต่อการใช้ชีวิตประจำวันของท่าน"}, {"n": 4, "text": "ราคาของโครงการชีวาทัยคุ้มค่าเมื่อเทียบกับสิ่งที่ได้รับ"}, {"n": 5, "text": "ที่อยู่อาศัยของชีวาทัยมีโครงสร้างที่มั่นคง แข็งแรง"}]}, {"dim": "คุณค่าทางอารมณ์ (Emotional Value)", "items": [{"n": 6, "text": "ท่านรู้สึกสบายใจเมื่อนึกถึงการอยู่อาศัยในโครงการของชีวาทัย"}, {"n": 7, "text": "ท่านรู้สึกไว้วางใจในแบรนด์ชีวาทัย"}, {"n": 8, "text": "ท่านรู้สึกมีความสุขเมื่อจินตนาการถึงการใช้ชีวิตในโครงการของชีวาทัย"}, {"n": 9, "text": "ท่านจะรู้สึกภาคภูมิใจหากได้เป็นเจ้าของที่อยู่อาศัยของชีวาทัย"}, {"n": 10, "text": "แบรนด์ชีวาทัยสร้างความเชื่อใจและอบอุ่น"}]}, {"dim": "คุณค่าทางสังคม (Social Value)", "items": [{"n": 11, "text": "การเลือกที่อยู่อาศัยของชีวาทัยเป็นการสะท้อนตัวตนของท่านต่อผู้อื่นได้อย่างชัดเจน"}, {"n": 12, "text": "การมีที่อยู่อาศัยของชีวาทัยจะช่วยเสริมภาพลักษณ์ที่ดีของท่านในสายตาผู้อื่น"}, {"n": 13, "text": "การเลือกที่อยู่อาศัยของชีวาทัยทำให้คนใกล้ชิดยอมรับถึงรสนิยมของท่านมากขึ้น"}, {"n": 14, "text": "ท่านรู้สึกว่ากลุ่มสังคมรอบข้างให้ความยอมรับกับภาพลักษณ์ของชีวาทัย"}, {"n": 15, "text": "ท่านอยากเป็นส่วนหนึ่งในกลุ่มสังคมของผู้ที่อาศัยในโครงการชีวาทัย"}]}, {"dim": "คุณค่าทางองค์ความรู้ (Epistemic Value)", "items": [{"n": 16, "text": "นวัตกรรมที่โครงการชีวาทัยนำมาใช้ออกแบบที่อยู่อาศัยสร้างความแปลกใหม่ให้แก่ท่าน"}, {"n": 17, "text": "โครงการชีวาทัยนำเสนอรูปแบบการอยู่อาศัยที่แตกต่างจากที่ท่านคุ้นเคย"}, {"n": 18, "text": "การเข้าชมโครงการชีวาทัยทำให้ท่านได้ความรู้ใหม่เกี่ยวกับการเลือกที่อยู่อาศัย"}, {"n": 19, "text": "การออกแบบของโครงการชีวาทัยช่วยให้ท่านมองเห็นรูปแบบการใช้พื้นที่อยู่อาศัยที่แปลกใหม่และไม่เคยนึกถึงมาก่อน"}, {"n": 20, "text": "นวัตกรรมและแนวคิดของโครงการชีวาทัยสร้างความน่าสนใจและกระตุ้นความอยากรู้อยากเห็นให้กับท่าน"}]}, {"dim": "คุณค่าด้านเงื่อนไข (Conditional Value)", "items": [{"n": 21, "text": "โครงการชีวาทัยทำให้ท่านรู้สึกว่าเหมาะกับการเริ่มต้นสร้างครอบครัว"}, {"n": 22, "text": "ช่วงเวลานี้เป็นจังหวะที่เหมาะสมสำหรับท่านในการพิจารณาโครงการของชีวาทัย"}, {"n": 23, "text": "ข้อเสนอพิเศษหรือโปรโมชั่นของชีวาทัยในช่วงเวลานี้ ตอบโจทย์ความต้องการในการตัดสินใจของท่าน"}, {"n": 24, "text": "เงื่อนไขการจองและการชำระเงินของชีวาทัย ตามที่ท่านได้รับทราบ เหมาะสมกับสถานการณ์ทางการเงินของท่าน"}, {"n": 25, "text": "กำหนดเวลาพร้อมเข้าอยู่ของโครงการชีวาทัย ตามที่ท่านได้รับทราบ สอดคล้องกับแผนการย้ายที่อยู่ของท่าน"}]}]}, "scaleLabels": {"5": "เห็นด้วยอย่างยิ่ง", "4": "เห็นด้วย", "3": "ไม่แน่ใจ", "2": "ไม่เห็นด้วย", "1": "ไม่เห็นด้วยอย่างยิ่ง"}, "thanks": "ผู้วิจัยขอขอบคุณที่ให้ความกรุณาในการตอบแบบสอบถามในครั้งนี้เป็นอย่างสูง"};
@@ -93,16 +197,32 @@ const COLS = ["timestamp", "response_id", "status", "source", "entry_mode", "pap
 // ถ้าเปิดผ่าน Apps Script โดยตรง (doGet) ไม่ต้องใส่ ระบบจะใช้ google.script.run ให้เอง
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbyV38LJPjoJJHXNlzxKGFz2yAw-J9GDXOwVBaNmy4mGCX_FqvsE68WIArvu-vizK31Xlg/exec";
 const STORE_KEY = "cw_is_form_v1";
+// ไฟล์ภาพมาสคอตหน้าแรก (วางไว้โฟลเดอร์เดียวกับ index.html) ถ้าไม่มีไฟล์ ระบบจะใช้ภาพกราฟิกสำรองแทน
+const MASCOT = "mascot.webp";
+const TOTAL_ITEMS = 56; // 11 + 20 + 25
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hasGAS = typeof google !== 'undefined' && google.script && google.script.run;
 const params = new URLSearchParams(location.search);
+const I = {
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>',
+  list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+  doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>',
+  save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>',
+  grad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+};
+// ภาพสำรองเมื่อยังไม่มีไฟล์มาสคอต: บ้านและคอนโดสไตล์กราฟิกในสีแบรนด์
+const FALLBACK_ART = '<svg viewBox="0 0 300 300" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ED1C24"/><stop offset="1" stop-color="#B8272D"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6EBD8"/><stop offset="1" stop-color="#C9A66B"/></linearGradient></defs><ellipse cx="150" cy="248" rx="112" ry="16" fill="rgba(184,39,45,.10)"/><rect x="168" y="86" width="78" height="150" rx="8" fill="#312C29"/><g fill="#FFF3E6">'+[0,1,2,3,4].map(r=>[0,1].map(c=>`<rect x="${182+c*32}" y="${100+r*26}" width="18" height="14" rx="2"/>`).join('')).join('')+'</g><path d="M60 150 122 96l62 54v86H60Z" fill="#FFFFFF" stroke="#DCCBC7" stroke-width="2"/><path d="M48 154 122 90l74 64" fill="none" stroke="url(#g1)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect x="104" y="176" width="36" height="60" rx="4" fill="url(#g1)"/><rect x="72" y="166" width="22" height="22" rx="3" fill="#F6EBD8" stroke="#C9A66B" stroke-width="2"/><rect x="150" y="166" width="22" height="22" rx="3" fill="#F6EBD8" stroke="#C9A66B" stroke-width="2"/><circle cx="238" cy="54" r="22" fill="url(#g2)"/><g fill="#ED1C24"><path d="M58 60l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><path d="M262 150l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><path d="M40 230l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" opacity=".7"/></g></svg>';
 
 // ---------- state ----------
 let state = { step: 0, a: {}, startedAt: null, source: '', entry: 'online', paperId: '', done: null, rid: null };
 try { const s = sessionStorage.getItem(STORE_KEY); if (s) state = Object.assign(state, JSON.parse(s)); } catch (e) {}
-function save() { try { sessionStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} window.claude?.hot?.snapshot?.(() => state); }
+function save() { try { sessionStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} window.claude?.hot?.snapshot?.(() => state); updateCount(); }
 function applyParams(p) {
   if (p.src) state.source = p.src; if (p.entry === 'paper') state.entry = 'paper';
   if (!state.source) state.source = hasGAS ? 'online' : (ENDPOINT ? 'online' : 'preview');
@@ -110,51 +230,77 @@ function applyParams(p) {
 
 // ---------- screens ----------
 const CX = DATA.part2, PV = DATA.part3;
-const screens = [{ kind: 'intro' }, { kind: 'p1', qs: DATA.part1.questions.slice(0, 5), label: 'ตอนที่ 1 ข้อ 1 ถึง 5' }, { kind: 'p1', qs: DATA.part1.questions.slice(5), label: 'ตอนที่ 1 ข้อ 6 ถึง 11' }];
+const screens = [{ kind: 'intro' }, { kind: 'p1', qs: DATA.part1.questions.slice(0, 5), label: 'ตอนที่ 1 ข้อ 1 ถึง 5', sub: 'ข้อมูลทั่วไปของท่าน' }, { kind: 'p1', qs: DATA.part1.questions.slice(5), label: 'ตอนที่ 1 ข้อ 6 ถึง 11', sub: 'ประสบการณ์กับโครงการชีวาทัย' }];
 CX.dims.forEach((d, i) => screens.push({ kind: 'likert', part: CX, dim: d, i, label: `ตอนที่ 2 ด้านที่ ${i + 1} จาก ${CX.dims.length}` }));
 PV.dims.forEach((d, i) => screens.push({ kind: 'likert', part: PV, dim: d, i, label: `ตอนที่ 3 ด้านที่ ${i + 1} จาก ${PV.dims.length}` }));
 screens.push({ kind: 'review' });
 const LAST = screens.length - 1;
+const partName = p => p === CX ? 'ประสบการณ์ลูกค้า' : 'การรับรู้คุณค่าแบรนด์ชีวาทัย';
 
 function render() {
   const app = $('#app'), nav = $('#nav');
   app.innerHTML = '';
-  if (state.done) { renderDone(app); nav.hidden = true; updateTop(100, state.done.kind === 'screened' ? 'สิ้นสุดแบบสอบถาม' : 'ส่งแบบสอบถามแล้ว', ''); window.scrollTo(0, 0); return; }
+  if (state.done) { renderDone(app); nav.hidden = true; updateTop(100, state.done.kind === 'screened' ? 'สิ้นสุดแบบสอบถาม' : 'ส่งแบบสอบถามแล้ว', '100%'); window.scrollTo(0, 0); return; }
   nav.hidden = false;
   const sc = screens[state.step];
+  nav.classList.toggle('solo', sc.kind === 'intro');
   const pct = Math.round(state.step / LAST * 100);
   if (sc.kind === 'intro') renderIntro(app);
   else if (sc.kind === 'p1') renderPart1(app, sc);
   else if (sc.kind === 'likert') renderLikert(app, sc);
   else renderReview(app);
-  updateTop(pct, sc.kind === 'intro' ? 'แบบสอบถามเพื่อการวิจัย' : sc.kind === 'review' ? 'ตรวจสอบก่อนส่ง' : sc.label, `${pct}%`);
+  updateTop(pct, sc.kind === 'intro' ? 'แบบสอบถาม<span>เพื่อการวิจัย</span>' : sc.kind === 'review' ? 'ตรวจสอบ<span>ก่อนส่ง</span>' : esc(sc.label), `${pct}%`);
   $('#btnBack').style.visibility = state.step === 0 ? 'hidden' : 'visible';
-  $('#btnNext').textContent = sc.kind === 'review' ? 'ส่งแบบสอบถาม' : (state.step === LAST - 1 ? 'ตรวจสอบและส่ง' : 'ถัดไป');
+  $('#btnNext').textContent = sc.kind === 'review' ? 'ส่งแบบสอบถาม' : sc.kind === 'intro' ? 'เริ่มตอบแบบสอบถาม' : (state.step === LAST - 1 ? 'ตรวจสอบและส่ง' : 'ถัดไป');
   $('#btnNext').disabled = false;
+  updateCount();
   window.scrollTo(0, 0);
 }
-function updateTop(pct, title, count) {
-  $('#bar i').style.width = pct + '%'; $('#bar').setAttribute('aria-valuenow', pct);
-  $('#stepTitle').textContent = title; $('#stepCount').textContent = count;
+function updateTop(pct, titleHTML, count) {
+  $('#bar i').style.width = pct + '%'; $('#bar').setAttribute('aria-valuenow', pct); $('#runner').style.left = `clamp(13px, ${pct}%, calc(100% - 13px))`;
+  $('#stepTitle').innerHTML = titleHTML; $('#stepCount').textContent = count;
 }
-
+function answeredCount() { return DATA.part1.questions.filter(q => state.a[q.key]).length + count('cx', 20) + count('pv', 25); }
+function updateCount() {
+  const el = $('#answered'); if (!el) return;
+  const sc = screens[state.step];
+  el.innerHTML = !sc || sc.kind === 'intro' || state.done ? '' : `ตอบแล้ว <b>${answeredCount()}</b> / ${TOTAL_ITEMS} ข้อ`;
+}
+function savedLine() { return `<div class="saved">${I.save}<span>ระบบบันทึกร่างไว้บนอุปกรณ์นี้ หากปิดหน้าจอโดยไม่ตั้งใจ กลับมาตอบต่อได้บนเบราว์เซอร์เดิม</span></div>`; }
+function heroTitle(t1) {
+  let h = esc(t1);
+  h = h.replace('ประสบการณ์ลูกค้า', '<em class="hl">ประสบการณ์ลูกค้า</em>').replace('คุณค่าแบรนด์ ชีวาทัย', '<em class="hl big">คุณค่าแบรนด์ ชีวาทัย</em>');
+  return h.replace(/^เรื่อง\s*/, '<span class="pre">เรื่อง</span> ');
+}
 function renderIntro(app) {
   const t = DATA.title;
   app.innerHTML = `
   <section class="card">
-    <div class="eyebrow">${esc(t[0])}</div>
-    <h1 class="title">${esc(t[1])}<br>${esc(t[2])}</h1>
-    <p class="lead">${esc(DATA.intro[0])}</p>
-    <p class="lead">${esc(DATA.intro[1])}</p>
-    <div><p class="sub" style="margin-bottom:6px">${esc(DATA.partsHead)}</p><ul class="parts">${DATA.parts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-    <p class="muted">ใช้เวลาตอบประมาณ 8 ถึง 10 นาที ระบบจะบันทึกคำตอบไว้ชั่วคราวระหว่างตอบ หากปิดหน้าจอโดยไม่ตั้งใจสามารถกลับมาตอบต่อได้บนอุปกรณ์เดิม</p>
+    <div class="hero">
+      <div class="copy">
+        <span class="badge">${I.grad} ${esc(t[0])}</span>
+        <h1>${heroTitle(t[1])}</h1>
+        <p class="subt">${esc(t[2])}</p>
+        <div class="chips"><span>${I.clock} ประมาณ <b>8–10 นาที</b></span><span>${I.layers} <b>3</b> ตอน</span><span>${I.list} <b>${TOTAL_ITEMS}</b> ข้อ</span></div>
+      </div>
+      <div class="art" id="heroArt"><img src="${esc(MASCOT)}" alt="" decoding="async" onerror="this.outerHTML=FALLBACK_ART"></div>
+    </div>
   </section>
   <section class="card">
+    <div class="sec"><span class="ico">${I.doc}</span><h2>คำชี้แจงการวิจัย</h2></div>
+    <p class="lead">${esc(DATA.intro[0])}</p>
+    <p class="lead">${esc(DATA.intro[1])}</p>
+    <div><p class="lead" style="font-weight:600;margin-bottom:8px">${esc(DATA.partsHead)}</p><ul class="parts">${DATA.parts.map(x => { const m = x.match(/^(ตอนที่ \d+)\s*(.*)$/); return m ? `<li><i>${esc(m[1])}</i><span>${esc(m[2])}</span></li>` : `<li><span>${esc(x)}</span></li>`; }).join('')}</ul></div>
+    <div class="fine">${I.save}<span>ระบบจะบันทึกคำตอบไว้ชั่วคราวบนอุปกรณ์นี้ระหว่างตอบ หากปิดหน้าจอโดยไม่ตั้งใจสามารถกลับมาตอบต่อได้บนเบราว์เซอร์เดิม</span></div>
+  </section>
+  <section class="card">
+    <div class="sec"><span class="ico">${I.shield}</span><h2>การยินยอมเข้าร่วมการวิจัย</h2></div>
     ${state.entry === 'paper' ? `<div class="field"><label for="paperId"><b>รหัสแบบสอบถามกระดาษ</b> (สำหรับผู้วิจัยคีย์ข้อมูลจากฉบับกระดาษ)</label><input id="paperId" inputmode="numeric" placeholder="เช่น P-001" value="${esc(state.paperId || '')}"></div>` : ''}
-    <div class="q" id="q-consent"><div class="qt"><span class="n">✓</span><span>${esc(DATA.consentQ)}</span></div>
-      <div class="opts">${DATA.consentOpts.map(o => opt('consent', o)).join('')}</div>
-      <div class="err">โปรดเลือกข้อใดข้อหนึ่งก่อนดำเนินการต่อ</div>
+    <div class="q" id="q-consent"><div class="qt" style="font-weight:600">${esc(DATA.consentQ.replace(/^การยินยอมเข้าร่วมการวิจัย\s*/, ''))}</div>
+      <div class="opts" style="margin-left:0">${DATA.consentOpts.map(o => opt('consent', o)).join('')}</div>
+      <div class="err" style="margin-left:0">โปรดเลือกข้อใดข้อหนึ่งก่อนดำเนินการต่อ</div>
     </div>
+    <p class="muted" style="text-align:center;font-size:13px">ไม่เก็บชื่อหรืออีเมลของผู้ตอบ · ใช้ข้อมูลเพื่อการศึกษาเท่านั้น</p>
   </section>`;
   bindOpts(app);
   if (state.entry === 'paper') $('#paperId').addEventListener('input', e => { state.paperId = e.target.value.trim(); save(); });
@@ -175,31 +321,35 @@ function renderPart1(app, sc) {
   const visited = state.a.q06_visited;
   const skip = sc.qs[0].key === 'q06_visited' && visited && visited !== 'เคย';
   const proj = state.a.q07_project;
-  app.innerHTML = `<section class="card">
-    <div><div class="eyebrow">${esc(DATA.part1.head)}</div><p class="muted">${esc(DATA.part1.instr)}</p></div>
+  app.innerHTML = `
+  <div class="shead"><div class="eyebrow">ตอนที่ 1 จาก 3<em>${esc(DATA.part1.head.replace(/^ตอนที่ 1\s*/, ''))}</em></div><h2>${esc(sc.sub)}</h2><p>${esc(DATA.part1.instr)}</p></div>
+  <section class="card">
     ${sc.qs.map(q => {
       if (skip && q.num > 6) return '';
       const hint = (q.num === 8 || q.num === 9 || q.num === 11) && proj ? `<div class="hint">โครงการที่ท่านเลือกในข้อ 7: <b>${esc(proj)}</b></div>` : '';
+      const two = q.options.length >= 3 && q.options.every(o => o.length <= 22); const tight = two && q.options.every(o => o.length <= 14);
       return `<div class="q" id="q-${q.key}"><div class="qt"><span class="n">${q.num}</span><span>${esc(q.text)}</span></div>${hint}
-        <div class="opts">${q.options.map(o => opt(q.key, o)).join('')}</div><div class="err">โปรดตอบข้อนี้</div></div>`;
+        <div class="opts${two ? ' two' : ''}${tight ? ' tight' : ''}">${q.options.map(o => opt(q.key, o)).join('')}</div><div class="err">กรุณาเลือกคำตอบข้อนี้</div></div>`;
     }).join('')}
-  </section>`;
+  </section>${savedLine()}`;
   bindOpts(app);
 }
 function renderLikert(app, sc) {
   const p = sc.part, pre = p.prefix;
-  const legend = `<div class="legend">${[5, 4, 3, 2, 1].map(v => `<span><b>${v}</b>${esc(DATA.scaleLabels[v])}</span>`).join('')}</div>`;
-  app.innerHTML = `<section class="card">
-    <div><div class="eyebrow">${esc(p.head)}</div><h2 class="sub">${esc(sc.dim.dim)}</h2><p class="muted">${esc(p.instr)}</p></div>
-    ${legend}
-    ${state.a.q07_project ? `<p class="muted">โปรดประเมินจากประสบการณ์ที่ <b>${esc(state.a.q07_project)}</b> ตามที่ท่านเลือกไว้ในตอนที่ 1 ข้อ 7</p>` : ''}
+  const partNo = p === CX ? 2 : 3;
+  const scale = `<div class="scale">${[5, 4, 3, 2, 1].map(v => `<span><b>${v}</b> = ${esc(DATA.scaleLabels[v])}</span>`).join('')}</div>`;
+  app.innerHTML = `
+  <div class="shead"><div class="eyebrow">ตอนที่ ${partNo} จาก 3<em>${esc(partName(p))} · ด้านที่ ${sc.i + 1} จาก ${p.dims.length}</em></div><h2>${esc(sc.dim.dim)}</h2><p>${esc(p.instr)}</p></div>
+  <section class="card">
+    ${scale}
+    ${state.a.q07_project ? `<div class="base">${I.pin}<span>โปรดประเมินจากประสบการณ์ที่ <b>${esc(state.a.q07_project)}</b> ตามที่ท่านเลือกไว้ในตอนที่ 1 ข้อ 7</span></div>` : ''}
     ${sc.dim.items.map(it => {
       const key = pre + String(it.n).padStart(2, '0'); const cur = state.a[key];
       return `<div class="q" id="q-${key}"><div class="qt"><span class="n">${it.n}</span><span>${esc(it.text)}</span></div>
-        <div class="likert" role="radiogroup" aria-label="ข้อ ${it.n}">${[5, 4, 3, 2, 1].map(v => `<button type="button" role="radio" aria-checked="${cur == v}" data-key="${key}" data-val="${v}" aria-label="${v} ${esc(DATA.scaleLabels[v])}">${v}</button>`).join('')}</div>
-        <div class="picked" id="pk-${key}">${cur ? esc(cur + ' = ' + DATA.scaleLabels[cur]) : ''}</div><div class="err">โปรดเลือกระดับความคิดเห็นข้อนี้</div></div>`;
+        <div class="likert" role="radiogroup" aria-label="ข้อ ${it.n}">${[5, 4, 3, 2, 1].map(v => `<button type="button" role="radio" aria-checked="${cur == v}" data-key="${key}" data-val="${v}" aria-label="${v} ${esc(DATA.scaleLabels[v])}"><b>${v}</b><small>${esc(DATA.scaleLabels[v])}</small></button>`).join('')}</div>
+        <div class="picked" id="pk-${key}">${cur ? esc(cur + ' = ' + DATA.scaleLabels[cur]) : ''}</div><div class="err">กรุณาเลือกระดับความคิดเห็นข้อนี้</div></div>`;
     }).join('')}
-  </section>`;
+  </section>${savedLine()}`;
   app.querySelectorAll('.likert button').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.key, v = Number(b.dataset.val); state.a[k] = v; save();
     b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', String(x === b)));
@@ -210,8 +360,9 @@ function renderLikert(app, sc) {
 function renderReview(app) {
   const n1 = DATA.part1.questions.filter(q => state.a[q.key]).length;
   const n2 = count('cx', 20), n3 = count('pv', 25);
-  app.innerHTML = `<section class="card">
-    <div><div class="eyebrow">ตรวจสอบก่อนส่ง</div><h2 class="sub">คำตอบของท่านครบถ้วนแล้ว</h2></div>
+  app.innerHTML = `
+  <div class="shead"><div class="eyebrow">ขั้นตอนสุดท้าย</div><h2>ตรวจสอบก่อนส่ง</h2><p>คำตอบของท่านครบถ้วนแล้ว กดส่งแบบสอบถามเพื่อบันทึกข้อมูล</p></div>
+  <section class="card">
     <dl class="summary">
       <dt>ตอนที่ 1 ข้อมูลทั่วไป</dt><dd>${n1} / 11 ข้อ</dd>
       <dt>ตอนที่ 2 ประสบการณ์ลูกค้า</dt><dd>${n2} / 20 ข้อ</dd>
@@ -226,12 +377,13 @@ function count(pre, n) { let c = 0; for (let i = 1; i <= n; i++) if (state.a[pre
 
 function renderDone(app) {
   const d = state.done;
+  const mark = `<div class="mark2">${I.check}</div>`;
   if (d.kind === 'declined') {
-    app.innerHTML = `<section class="card done"><div class="mark">✓</div><h2 class="sub">ขอขอบคุณ และสิ้นสุดแบบสอบถามเพียงเท่านี้</h2><p class="muted">ท่านไม่ได้ให้ความยินยอม ระบบไม่ได้บันทึกข้อมูลใด ๆ ของท่าน</p>${restartBtn()}</section>`;
+    app.innerHTML = `<section class="card done">${mark}<h2>ขอขอบคุณ และสิ้นสุดแบบสอบถามเพียงเท่านี้</h2><p class="muted">ท่านไม่ได้ให้ความยินยอม ระบบไม่ได้บันทึกข้อมูลใด ๆ ของท่าน</p>${restartBtn()}</section>`;
   } else if (d.kind === 'screened') {
-    app.innerHTML = `<section class="card done"><div class="mark">✓</div><h2 class="sub">ขอขอบคุณ และสิ้นสุดแบบสอบถามเพียงเท่านี้</h2><p class="muted">แบบสอบถามชุดนี้สำหรับผู้ที่เคยเข้าเยี่ยมชมโครงการหรือบ้านตัวอย่างของชีวาทัยด้วยตนเอง</p>${statusLine(d)}${restartBtn()}</section>`;
+    app.innerHTML = `<section class="card done">${mark}<h2>ขอขอบคุณ และสิ้นสุดแบบสอบถามเพียงเท่านี้</h2><p class="muted">แบบสอบถามชุดนี้สำหรับผู้ที่เคยเข้าเยี่ยมชมโครงการหรือบ้านตัวอย่างของชีวาทัยด้วยตนเอง</p>${statusLine(d)}${restartBtn()}</section>`;
   } else {
-    app.innerHTML = `<section class="card done"><div class="mark">✓</div><h2 class="sub">ส่งแบบสอบถามเรียบร้อยแล้ว</h2><p class="lead">${esc(DATA.thanks)}</p>${statusLine(d)}${restartBtn()}</section>`;
+    app.innerHTML = `<section class="card done">${mark}<h2>ส่งแบบสอบถามเรียบร้อยแล้ว</h2><p class="lead">${esc(DATA.thanks)}</p>${statusLine(d)}${restartBtn()}</section>`;
   }
   const rb = $('#restart'); if (rb) rb.addEventListener('click', () => { state = { step: 0, a: {}, startedAt: null, source: state.source, entry: state.entry, paperId: '', done: null, rid: null }; save(); render(); });
 }
@@ -240,7 +392,19 @@ function statusLine(d) {
   if (d.saved === 'queued') return `<p><span class="status warn">ยังส่งไม่สำเร็จ เก็บไว้ในเครื่องนี้แล้ว จะส่งให้อัตโนมัติเมื่อเปิดหน้านี้อีกครั้งขณะมีอินเทอร์เน็ต</span></p>`;
   return `<p><span class="status warn">โหมดทดสอบ ไม่ได้ส่งข้อมูลไปยัง Google Sheet</span></p>`;
 }
-function restartBtn() { return state.entry === 'paper' || state.source !== 'online' ? `<p><button type="button" class="btn" id="restart" style="max-width:260px;margin:4px auto 0;display:block">เริ่มแบบสอบถามชุดใหม่</button></p>` : ''; }
+function restartBtn() { return state.entry === 'paper' || state.source !== 'online' ? `<p><button type="button" class="btn" id="restart" style="margin:4px auto 0;display:block">เริ่มแบบสอบถามชุดใหม่</button></p>` : ''; }
+
+// ---------- help modal ----------
+function openHelp() {
+  const t = DATA.title;
+  $('#helpBody').innerHTML = `<p style="font-weight:600">${esc(t[1])} ${esc(t[2])}</p><p>${esc(DATA.intro[0])}</p><p>${esc(DATA.intro[1])}</p><p style="font-weight:600">${esc(DATA.partsHead)}</p><ul class="parts">${DATA.parts.map(x => `<li><span>${esc(x)}</span></li>`).join('')}</ul>`;
+  $('#help').classList.add('open'); document.body.style.overflow = 'hidden'; $('#helpClose').focus();
+}
+function closeHelp() { $('#help').classList.remove('open'); document.body.style.overflow = ''; }
+$('#btnHelp').addEventListener('click', openHelp);
+$('#helpClose').addEventListener('click', closeHelp);
+$('#help').addEventListener('click', e => { if (e.target === $('#help')) closeHelp(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHelp(); });
 
 // ---------- validation and navigation ----------
 function missingOn(sc) {
@@ -316,11 +480,11 @@ function renderAdmin() {
   let q = [], pv = []; try { q = JSON.parse(localStorage.getItem('cw_is_queue') || '[]'); pv = JSON.parse(localStorage.getItem('cw_is_preview') || '[]'); } catch (e) {}
   const all = q.concat(pv);
   const csv = [COLS.join(',')].concat(all.map(p => COLS.map(c => '"' + String(p[c] ?? '').replace(/"/g, '""') + '"').join(','))).join('\n');
-  const app = $('#app'); $('#nav').hidden = true; updateTop(0, 'โหมดผู้ดูแล', '');
-  app.innerHTML = `<section class="card admin"><h2 class="sub">คำตอบที่เก็บไว้ในเครื่องนี้</h2>
+  const app = $('#app'); $('#nav').hidden = true; updateTop(0, 'โหมด<span>ผู้ดูแล</span>', '');
+  app.innerHTML = `<section class="card admin"><div class="sec"><span class="ico">${I.list}</span><h2>คำตอบที่เก็บไว้ในเครื่องนี้</h2></div>
     <dl class="summary"><dt>ค้างส่ง (ส่งไม่สำเร็จ)</dt><dd>${q.length}</dd><dt>โหมดทดสอบ</dt><dd>${pv.length}</dd></dl>
     <p class="muted">คัดลอกเป็น CSV แล้ววางใน Google Sheet ได้ (ข้อมูล > แยกข้อความเป็นคอลัมน์) หรือเปิดหน้านี้ขณะมีอินเทอร์เน็ตเพื่อให้ระบบส่งคำตอบที่ค้างให้เอง</p>
-    <div class="in" style="display:flex;gap:10px"><button type="button" class="btn primary" id="copyCsv">คัดลอก CSV</button><button type="button" class="btn" id="clearLocal">ล้างข้อมูลในเครื่อง</button></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn primary" id="copyCsv">คัดลอก CSV</button><button type="button" class="btn" id="clearLocal">ล้างข้อมูลในเครื่อง</button></div>
     <pre>${esc(csv.slice(0, 4000))}${csv.length > 4000 ? '\n…' : ''}</pre></section>`;
   $('#copyCsv').addEventListener('click', async () => { try { await navigator.clipboard.writeText(csv); $('#copyCsv').textContent = 'คัดลอกแล้ว'; } catch (e) { $('#copyCsv').textContent = 'คัดลอกไม่ได้ ให้เลือกข้อความด้านล่างแทน'; } });
   $('#clearLocal').addEventListener('click', () => { try { localStorage.removeItem('cw_is_queue'); localStorage.removeItem('cw_is_preview'); } catch (e) {} renderAdmin(); });
